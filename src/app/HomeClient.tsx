@@ -109,6 +109,7 @@ function StatCard({ stat }: { stat: typeof stats[0] }) {
 
 
 const LITERACY = [
+  { name: 'Diagnose', text: 'At UNDRR, helped expand and launch two assessments with Regional Office colleagues. The Data Ecosystem Maturity Assessment (DEMA) looks at the wider system: who is involved, how data flows, and how it is governed. The Disaster Data Readiness Assessment (DARA) goes deeper into the disaster records themselves: whether they exist, can be trusted and can be reached. Countries use the results to write their own action plan.', href: '', link: '' },
   { name: 'Assess', text: 'Surveyed 150 humanitarian staff in Afghanistan on their data and assessment gaps in 2023, then ran a data literacy training needs assessment in 2024.', href: '', link: '' },
   { name: 'Train', text: 'Launched a data literacy programme that trained over 1,200 government and humanitarian staff in Afghanistan, with sessions in Pashto and Dari. Trained over 170 UNICEF staff and partners in Ethiopia.', href: 'https://immap.org/news-and-stories/strengthening-humanitarian-capacities-in-afghanistan-with-reporthub', link: 'Read about the programme' },
   { name: 'Scale', text: 'Developed e-learning with UNITAR on tracking hazardous events and disaster losses, for governments and their partners.', href: 'https://event.unitar.org/full-catalog/tracking-hazardous-events-and-disaster-losses-and-damages-delta-resilience', link: 'See the course' },
@@ -161,7 +162,7 @@ export default function Home() {
           </ul>
           <div data-proof className="mt-3 rounded-xl border border-beige-300 bg-white p-5 lg:mt-5 lg:p-7">
             <h3 className="font-serif text-[26px] leading-8 text-coffee">Data literacy and training</h3>
-            <ul className="mt-3 grid gap-x-8 gap-y-4 lg:grid-cols-3">
+            <ul className="mt-3 grid gap-x-10 gap-y-5 lg:grid-cols-2">
               {LITERACY.map((x) => (
                 <li key={x.name} className="border-l-2 border-dusty-orange pl-4">
                   <p className="font-semibold leading-6 text-coffee">{x.name}</p>
