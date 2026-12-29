@@ -37,9 +37,6 @@ const SAMPLES: { src: string; title: string }[] = [
   { src: '/work-samples/tigray-financial-services-humanitarian-partners.png', title: 'Tigray Financial Services, Humanitarian Partners Survey' },
   { src: '/work-samples/cash-working-group-programmatic-snapshot.png',       title: 'Cash Working Group, General Programmatic Snapshot' },
   // Nigeria IOM Shelter / CCCM Sector IM samples (2018)
-  { src: '/work-samples/nga-multisectoral-camp-gap-analysis-2018.png',       title: 'Nigeria Multi-Sector Camp Gap Analysis, Northeast (April 2018)' },
-  { src: '/work-samples/nga-shelter-nfi-cccm-monthly-factsheet-jul2018.png', title: 'Nigeria Shelter / NFI / CCCM Monthly Factsheet (July 2018)' },
-  { src: '/work-samples/nga-cccm-camp-management-coverage-jul2018.png',      title: 'Nigeria CCCM Camp Management Coverage Gap and Partners Presence (July 2018)' },
   // Nigeria FAO Food Security Sector IM samples (Dec 2018)
   { src: '/work-samples/nga-fss-cash-dashboard-dec2018.png',                 title: 'Nigeria Food Security Sector Cash Dashboard (December 2018)' },
   { src: '/work-samples/nga-fss-sector-dashboard-dec2018.png',               title: 'Nigeria Food Security Sector Dashboard (December 2018)' },

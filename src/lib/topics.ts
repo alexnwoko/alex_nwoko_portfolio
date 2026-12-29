@@ -417,7 +417,7 @@ export const TOPICS: Topic[] = [
       {
         question: 'What is inter-agency PDM and why does it matter?',
         answer:
-          'Post-Distribution Monitoring (PDM) is the standard practice for measuring cash transfer programme outcomes. When five organisations each run separate PDMs with separate tools, the system-level question (is our collective cash response working?) becomes structurally unanswerable. Inter-agency PDM meta-analysis is the method for reconstructing that picture from the metadata up.',
+          'Post-Distribution Monitoring (PDM) is the standard practice for measuring cash transfer programme outcomes. When several organisations each run separate PDMs with separate tools, the system-level question (is our collective cash response working?) becomes structurally unanswerable. Inter-agency PDM meta-analysis is the method for reconstructing that picture from the metadata up.',
       },
     ],
   },

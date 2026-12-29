@@ -132,7 +132,7 @@ const innovations = [
     pillars: [
       'Joint Targeting System, Shared beneficiary registry with privacy-preserving deduplication and vulnerability-based prioritisation',
       'Intelligent Cash Coordination, Real-time multi-agency dashboard, automated MEB calculation, FSP capacity mapping',
-      'Accountability & Fraud Prevention, Biometric verification, automated anomaly detection, end-to-end audit trail',
+      'Accountability, Biometric verification, automated anomaly detection, end-to-end audit trail',
       'Impact Analytics, Collective outcome measurement, PDM aggregation, cost-efficiency analysis, donor reporting automation',
     ],
     tech: [
@@ -164,9 +164,9 @@ const innovations = [
       'A replicable 9-pillar analytical methodology that transforms fragmented partner PDM data into unified inter-agency evidence, enabling cross-partner comparison, trend analysis, and aggregate impact measurement.',
     pillars: [
       'Sample Profile & Demographics, Representation and geographic coverage analysis',
-      'Transfer Adequacy, Purchasing power against MEB benchmarks (39.1% fully met)',
-      'Experienced Outcomes, Satisfaction rates (93.8%), food security, coping strategies',
-      'Exclusion Signals, Protection risks (10.4% extortion rate), access barriers, coverage gaps',
+      'Transfer Adequacy, Purchasing power against MEB benchmarks',
+      'Experienced Outcomes, Satisfaction rates, food security, coping strategies',
+      'Exclusion Signals, Protection risks, access barriers, coverage gaps',
     ],
     tech: [
       'Python (pandas, numpy, scipy)',
@@ -176,7 +176,7 @@ const innovations = [
       'GitHub (open-source pipeline)',
     ],
     metrics: [
-      '1,559 households analysed',
+      'Over 1,500 households analysed',
       '5 organisations unified',
       'Adopted by Ethiopia CWG',
       'Open-source replicable pipeline',

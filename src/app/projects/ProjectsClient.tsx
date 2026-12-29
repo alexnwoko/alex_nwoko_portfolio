@@ -17,10 +17,10 @@ const projects = [
     challenge:
       "Country-owned disaster loss and damage records are fragmented across legacy DesInventar instances and inconsistent hazard classifications; translating that record into evidence countries can act on, and into impact thresholds anticipatory action partners can trigger against, needs methodology before it needs software.",
     solution:
-      "Shaping product definition and the national, regional and global instance model, the Analysis page and the Geoportal. Developed the methodology linking hazardous events, disaster events and disaster records against the Hazard Information Profiles 2025, including a cascade chain of 79 hazards and 1,193 directed links. Framing how DELTA is enriched with exposure, vulnerability, population and climate data from free and open sources, while keeping every external value outside official national totals. Contributing to the disaster data ecosystem assessment methodologies and the technical readiness assessments that review how countries produce, manage and share disaster and climate data as part of the DELTA roll-out.",
+      "Shaping product definition and the national, regional and global instance model, the Analysis page and the Geoportal. Developed the methodology linking hazardous events, disaster events and disaster records against the Hazard Information Profiles 2025, including cascade chains built with 79 hazard types. Framing how DELTA is enriched with exposure, vulnerability, population and climate data from free and open sources, while keeping every external value outside official national totals. Contributing to the disaster data ecosystem assessment methodologies and the technical readiness assessments that review how countries produce, manage and share disaster and climate data as part of the DELTA roll-out.",
     impact: [
       '85 countries in the roll-out scope',
-      'Cascade chain: 79 hazards, 1,193 directed links',
+      'Cascade chains built with 79 hazard types',
       'HIPs 2025 methodology linking hazardous events, disaster events and records',
       'Open-data anticipatory action pilot (Mozambique)',
     ],
@@ -91,13 +91,13 @@ const projects = [
     location: 'Ethiopia',
     org: 'UNICEF / Ethiopia Cash Working Group',
     summary:
-      'First-ever inter-agency cash impact assessment, a 9-pillar analytical system that unified 1,559 household surveys from five organizations into a single analytical framework.',
+      'First-ever inter-agency cash impact assessment, a 9-pillar analytical system that unified over 1,500 household surveys from multiple agencies into a single analytical framework.',
     challenge:
       'Five humanitarian organizations were conducting post-distribution monitoring independently, each with different tools, questions, and definitions of "success." The Ethiopia Cash Working Group couldn\'t answer: "Is our cash programming working?"',
     solution:
       'Designed a 9-pillar analytical framework covering expenditure patterns, food security impact, market access, protection, coping strategies, and beneficiary satisfaction. Built Python harmonization pipelines and a Power BI ecosystem with 50+ DAX measures.',
     impact: [
-      '1,559 households analyzed',
+      'Over 1,500 households analyzed',
       '5 organizations unified',
       '9 analytical pillars',
       'First inter-agency cash impact assessment',
@@ -108,7 +108,6 @@ const projects = [
     evidence: [
       { label: 'PDM Dashboard (Power BI)', url: 'https://app.powerbi.com/view?r=eyJrIjoiZjZkZWFiNTgtZmYyMy00YTY5LWEwNzItNDljNWY3YWJmOWE3IiwidCI6IjE1ODgyNjJkLTIzZmItNDNiNC1iZDZlLWJjZTQ5YzhlNjE4NiIsImMiOjh9', type: 'powerbi' as const },
       { label: 'Ethiopia Cash Working Group (ReliefWeb)', url: 'https://response.reliefweb.int/ethiopia/ethiopia-cash-working-group', type: 'link' as const },
-      { label: 'UNICEF Ethiopia Dashboard', url: '/evidence/unicef-ethiopia-dashboard.pdf', type: 'pdf' as const },
     ],
   },
   {
@@ -121,13 +120,13 @@ const projects = [
     summary:
       'End-to-end information management system for cash-based interventions: 5-stage workflow from beneficiary profiling through payment automation with risk assessment and accountability layers.',
     challenge:
-      'IOM Bangladesh needed a structured IM system to support process-based CBI delivery ensuring timeliness, accountability, and fraud prevention across Cash-for-Work and MPCG programmes in the Cox\'s Bazar refugee response.',
+      'IOM Bangladesh needed a structured IM system to support process-based CBI delivery ensuring timeliness and accountability across Cash-for-Work and MPCG programmes in the Cox\'s Bazar refugee response.',
     solution:
       'Designed the CBIIMS, a 5-stage workflow (Profiling → Targeting → Attendance → Payment Automation → Beneficiary Payment) with governance layers for risk assessment and M&E/AAP.',
     impact: [
       '5-stage CBI workflow designed',
       'Automated payment sheet preparation',
-      'Fraud prevention systems',
+      'Accountability checks at each stage',
       '3-step authorization process',
     ],
     tags: ['System Design', 'KoboToolbox', 'Cash Programming', 'Process Automation'],
@@ -258,7 +257,6 @@ const projects = [
     tags: ['ArcGIS', 'Flood Analysis', 'Vulnerability Mapping', 'Cartography'],
     type: 'Map',
     evidence: [
-      { label: 'Flood Vulnerability Map, NE Nigeria', url: '/evidence/nigeria-flood-vulnerability-mapping-2018.pdf', type: 'pdf' as const },
       { label: 'Shelter/NFI Sector Dashboard', url: '/evidence/iom-nigeria-shelter-dashboard-2018.pdf', type: 'pdf' as const },
       { label: 'FAO Food Security Sector Dashboard', url: '/evidence/fao-nigeria-sector-dashboard-2018.pdf', type: 'pdf' as const },
     ],

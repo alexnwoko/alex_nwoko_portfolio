@@ -76,7 +76,7 @@ const pillars = [
       'Climate vulnerability mapping',
     ],
     tools: ['Python', 'Google Earth Engine', 'Climate Data Store', 'IPC Tools', 'CHIRPS/FEWS NET', 'HDX'],
-    impact: 'Currently bringing the disaster-risk perspective to DELTA Resilience at UNDRR Bonn, including the methodology linking hazardous events, disaster events and disaster records against the Hazard Information Profiles 2025, with a cascade chain of 79 hazards and 1,193 directed links.',
+    impact: 'Currently bringing the disaster-risk perspective to DELTA Resilience at UNDRR Bonn, including the methodology linking hazardous events, disaster events and disaster records against the Hazard Information Profiles 2025, with cascade chains built with 79 hazard types.',
   },
   {
     id: 'cash',
@@ -95,7 +95,7 @@ const pillars = [
       'Multi-purpose cash assessment tools',
     ],
     tools: ['Power BI', 'Python', 'KoboToolbox', 'Excel/VBA', 'ODK', 'SCOPE', 'RedRose'],
-    impact: 'Designed the first inter-agency PDM meta-analysis framework, unifying 1,559 household surveys from five organizations in Ethiopia.',
+    impact: 'Designed the first inter-agency PDM meta-analysis framework, unifying over 1,500 household surveys from multiple agencies in Ethiopia.',
   },
 ]
 

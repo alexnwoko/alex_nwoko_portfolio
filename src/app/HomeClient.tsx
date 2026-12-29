@@ -128,7 +128,7 @@ const featuredProjects = [
     title: 'PDM Meta-Analysis Framework',
     pillar: 'cash',
     pillarColor: '#8B3A2F',
-    desc: 'First-ever inter-agency cash impact assessment unifying 1,559 household surveys from five organizations in Ethiopia.',
+    desc: 'First-ever inter-agency cash impact assessment unifying over 1,500 household surveys from multiple agencies in Ethiopia.',
     tags: ['Cash Programming', 'Power BI', 'Python'],
   },
 ]
