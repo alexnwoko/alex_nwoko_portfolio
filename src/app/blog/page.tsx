@@ -49,19 +49,19 @@ export default function BlogPage() {
   return (
     <div className="pt-24 pb-16">
       {/* Header */}
-      <section className="max-w-4xl mx-auto px-6 mb-16">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">My Blog</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee mb-6 leading-tight">
+      <section className="max-w-6xl mx-auto px-6 mb-16">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">My Blog</p>
+        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-6 lg:text-5xl lg:leading-[54px]">
           Reflections from My Journey
         </h1>
-        <p className="text-lg text-coffee-light/80 max-w-2xl leading-relaxed">
+        <p className="text-lg text-coffee-light max-w-3xl leading-[30px]">
           Reflections, technical deep dives, and opinions from a decade working at the intersection of disaster risk reduction, development programmes, humanitarian action, climate risk monitoring, data systems, geospatial information management, and cash transfer programming.
         </p>
       </section>
 
       {/* Featured Posts */}
       {featuredPosts.length > 0 && (
-        <section className="max-w-5xl mx-auto px-6 mb-16">
+        <section className="max-w-6xl mx-auto px-6 mb-16">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {featuredPosts.map((featured) => (
               <div
@@ -98,7 +98,7 @@ export default function BlogPage() {
       )}
 
       {/* All Posts */}
-      <section className="max-w-5xl mx-auto px-6">
+      <section className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {rest.map((post) => (
             <Link

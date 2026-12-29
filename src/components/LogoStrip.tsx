@@ -3,74 +3,36 @@
 import { Reveal } from './ScrollReveal'
 
 /**
- * Reusable logo strip used for both Partners & Donors and Humanitarian
- * Clusters sections on the home and about pages. Each entry renders as a
- * styled text wordmark on a white card at consistent height (the iMMAP
- * pattern — Donors & Partners / Global Clusters strips use the same
- * approach visually).
- *
- * Why text wordmarks: downloading the actual trademarked logos reliably
- * from arbitrary CDNs in-session is not practical and raises licensing
- * questions for a personal portfolio. Styled wordmarks in the brand's
- * accent colour read as a logo at strip scale, keep the file footprint
- * tiny, and can be swapped one-for-one with real image files later by
- * swapping `wordmark` for a `src` attribute per entry — the component is
- * data-driven for exactly that reason.
+ * Donor and cluster logos. Files are in public/logos/strip and come from the
+ * organisations' own sites or publications.
  */
-
-export type LogoEntry = {
-  name: string
-  wordmark: string
-  color: string
-  subtitle?: string
-  href?: string
-}
+export type LogoEntry = { name: string; src: string; width: number; height: number; href?: string; caption?: string }
 
 export const PARTNER_LOGOS: LogoEntry[] = [
-  { name: 'USAID', wordmark: 'USAID', subtitle: 'FROM THE AMERICAN PEOPLE', color: '#002F6C', href: 'https://www.usaid.gov' },
-  { name: 'UK AID', wordmark: 'UK AID', subtitle: 'FROM THE BRITISH PEOPLE', color: '#C8102E', href: 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office' },
-  { name: 'ECHO', wordmark: 'ECHO', subtitle: 'European Civil Protection and Humanitarian Aid', color: '#003399', href: 'https://civil-protection-humanitarian-aid.ec.europa.eu/' },
+  { name: 'USAID', src: '/logos/strip/usaid.svg', width: 512, height: 153, href: 'https://www.usaid.gov' },
+  { name: 'UK aid', src: '/logos/strip/ukaid.svg', width: 120, height: 130, href: 'https://www.gov.uk/government/organisations/foreign-commonwealth-development-office' },
+  { name: 'European Commission, Humanitarian Aid (ECHO)', src: '/logos/strip/european-commission.svg', width: 240, height: 66, caption: 'Humanitarian Aid (ECHO)', href: 'https://civil-protection-humanitarian-aid.ec.europa.eu/' },
 ]
 
 export const CLUSTER_LOGOS: LogoEntry[] = [
-  { name: 'Shelter Cluster', wordmark: 'SHELTER', subtitle: 'Global Shelter Cluster', color: '#7B4B94' },
-  { name: 'CCCM Cluster', wordmark: 'CCCM', subtitle: 'Camp Coordination & Management', color: '#C4703F' },
-  { name: 'Food Security Cluster', wordmark: 'FSC', subtitle: 'Food Security Cluster', color: '#8B3A2F' },
-  { name: 'Nutrition Cluster', wordmark: 'NUTRITION', subtitle: 'Global Nutrition Cluster', color: '#1CABE2' },
-  { name: 'Health Cluster', wordmark: 'HEALTH', subtitle: 'Global Health Cluster', color: '#D62728' },
-  { name: 'WASH Cluster', wordmark: 'WASH', subtitle: 'Water, Sanitation & Hygiene', color: '#009EDB' },
-  { name: 'Protection Cluster', wordmark: 'PROTECTION', subtitle: 'Global Protection Cluster', color: '#2E7D32' },
+  { name: 'Shelter Sector, Nigeria', src: '/logos/strip/shelter-sector-nigeria.png', width: 952, height: 258 },
+  { name: 'CCCM Cluster', src: '/logos/strip/cccm-cluster.svg', width: 220, height: 45 },
+  { name: 'Food Security Sector, Nigeria', src: '/logos/strip/food-security-sector-nigeria.png', width: 700, height: 165 },
+  { name: 'Global Nutrition Cluster', src: '/logos/strip/nutrition-cluster.png', width: 700, height: 264 },
+  { name: 'Health Cluster, Ethiopia', src: '/logos/strip/health-cluster-ethiopia.png', width: 380, height: 172 },
+  { name: 'WASH Cluster', src: '/logos/strip/wash-cluster.jpg', width: 499, height: 281 },
+  { name: 'Global Protection Cluster', src: '/logos/strip/protection-cluster.svg', width: 220, height: 117 },
 ]
 
 function LogoCard({ logo }: { logo: LogoEntry }) {
   const body = (
-    <div className="group h-24 min-w-[180px] bg-white rounded-xl border border-beige-300 px-6 py-4 flex flex-col items-center justify-center text-center transition-all hover:border-dusty-orange/60 hover:shadow-md">
-      <span
-        className="text-xl md:text-2xl font-bold tracking-tight transition-opacity"
-        style={{ color: logo.color }}
-      >
-        {logo.wordmark}
-      </span>
-      {logo.subtitle && (
-        <span className="mt-1 text-[9px] uppercase tracking-widest text-coffee-muted leading-tight">
-          {logo.subtitle}
-        </span>
-      )}
+    <div className="flex h-28 w-full flex-col items-center gap-1.5 justify-center rounded-xl border border-beige-300 bg-white px-5 py-4">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={logo.src} alt={logo.name} width={logo.width} height={logo.height} loading="lazy" className="min-h-0 w-auto max-w-full object-contain" />
+      {logo.caption && <span className="text-xs font-medium text-coffee-light">{logo.caption}</span>}
     </div>
   )
-  if (logo.href) {
-    return (
-      <a
-        href={logo.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={logo.name}
-      >
-        {body}
-      </a>
-    )
-  }
-  return body
+  return logo.href ? <a href={logo.href} target="_blank" rel="noopener noreferrer" className="block">{body}</a> : body
 }
 
 export default function LogoStrip({
@@ -85,7 +47,7 @@ export default function LogoStrip({
   backgroundClassName?: string
 }) {
   return (
-    <section className={`py-16 ${backgroundClassName}`}>
+    <section className={`py-12 lg:py-14 ${backgroundClassName}`}>
       <div className="max-w-6xl mx-auto px-6">
         <Reveal>
           <div className="flex items-center gap-6 mb-6">
@@ -98,7 +60,7 @@ export default function LogoStrip({
             </p>
           )}
         </Reveal>
-        <div className="flex flex-wrap gap-4 items-center justify-start">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {logos.map((logo, i) => (
             <Reveal key={logo.name} index={i} staggerMs={60}>
               <LogoCard logo={logo} />

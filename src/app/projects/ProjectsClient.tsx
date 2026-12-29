@@ -17,12 +17,11 @@ const projects = [
     challenge:
       "Country-owned disaster loss and damage records are fragmented across legacy DesInventar instances and inconsistent hazard classifications; translating that record into evidence countries can act on, and into impact thresholds anticipatory action partners can trigger against, needs methodology before it needs software.",
     solution:
-      "Shaping product definition and the national, regional and global instance model, the Analysis page and the Geoportal. Developed the methodology linking hazardous events, disaster events and disaster records against the Hazard Information Profiles 2025, including cascade chains built with 79 hazard types. Framing how DELTA is enriched with exposure, vulnerability, population and climate data from free and open sources, while keeping every external value outside official national totals. Contributing to the disaster data ecosystem assessment methodologies and the technical readiness assessments that review how countries produce, manage and share disaster and climate data as part of the DELTA roll-out.",
+      "Shaping product definition and the national, regional and global instance model, the Analysis page and the Geoportal. Developed the methodology linking hazardous events, disaster events and disaster records using the Hazard Information Profiles 2025, including cascade chains built with 79 hazard types to improve early warning. Framing how DELTA is enriched with exposure, vulnerability, population and climate data from free and open sources, while keeping every external value outside official national totals. Contributing to the disaster data ecosystem assessment methodologies and the technical readiness assessments that review how countries produce, manage and share disaster and climate data as part of the DELTA roll-out.",
     impact: [
       '85 countries in the roll-out scope',
       'Cascade chains built with 79 hazard types',
       'HIPs 2025 methodology linking hazardous events, disaster events and records',
-      'Open-data anticipatory action pilot (Mozambique)',
     ],
     tags: ['Disaster Loss Data', 'DELTA Resilience', 'Sendai Framework', 'HIPs 2025', 'Anticipatory Action', 'DEMA'],
     type: 'Platform',
@@ -91,16 +90,16 @@ const projects = [
     location: 'Ethiopia',
     org: 'UNICEF / Ethiopia Cash Working Group',
     summary:
-      'First-ever inter-agency cash impact assessment, a 9-pillar analytical system that unified over 1,500 household surveys from multiple agencies into a single analytical framework.',
+      'Recurring surveys with multiple agencies in the Ethiopia Cash Working Group, covering over 1,500 households. One 9-pillar framework, used to monitor the effectiveness of multi-purpose cash and rising needs across the cash response.',
     challenge:
-      'Five humanitarian organizations were conducting post-distribution monitoring independently, each with different tools, questions, and definitions of "success." The Ethiopia Cash Working Group couldn\'t answer: "Is our cash programming working?"',
+      'Humanitarian agencies were conducting post-distribution monitoring independently, each with different tools, questions, and definitions of "success." The Ethiopia Cash Working Group couldn\'t answer: "Is our cash programming working?"',
     solution:
       'Designed a 9-pillar analytical framework covering expenditure patterns, food security impact, market access, protection, coping strategies, and beneficiary satisfaction. Built Python harmonization pipelines and a Power BI ecosystem with 50+ DAX measures.',
     impact: [
-      'Over 1,500 households analyzed',
-      '5 organizations unified',
+      'Over 1,500 households surveyed',
+      'Multiple agencies, one method',
       '9 analytical pillars',
-      'First inter-agency cash impact assessment',
+      'Multi-purpose cash effectiveness and needs tracked',
     ],
     tags: ['Cash Programming', 'Power BI', 'Python', 'KoboToolbox', 'DAX'],
     type: 'Dashboard',
@@ -118,7 +117,7 @@ const projects = [
     location: 'Bangladesh',
     org: 'IOM',
     summary:
-      'End-to-end information management system for cash-based interventions: 5-stage workflow from beneficiary profiling through payment automation with risk assessment and accountability layers.',
+      'Part of a USD 4.3 million cash response I coordinated, which used cash for work for livelihoods, tree planting and environmental restoration, with refugee and host communities facing coastal losses. An information system for cash-based interventions: 5-stage workflow from beneficiary profiling through payment automation with risk assessment and accountability layers.',
     challenge:
       'IOM Bangladesh needed a structured IM system to support process-based CBI delivery ensuring timeliness and accountability across Cash-for-Work and MPCG programmes in the Cox\'s Bazar refugee response.',
     solution:
@@ -131,8 +130,8 @@ const projects = [
     ],
     tags: ['System Design', 'KoboToolbox', 'Cash Programming', 'Process Automation'],
     type: 'Report',
-    liveUrl: 'https://response.reliefweb.int/ethiopia/ethiopia-cash-working-group',
     evidence: [
+      { label: 'Blog: reforestation, cash for work and coastal losses', url: '/blog/disaster-loss-data-climate-adaptation', type: 'link' as const },
       { label: 'CBI Annual Dashboard, Cox\'s Bazar', url: '/evidence/iom-bangladesh-cbi-dashboard.pdf', type: 'pdf' as const },
       { label: 'CwC Working Group Dashboard', url: '/evidence/iom-bangladesh-cwc-dashboard.pdf', type: 'pdf' as const },
     ],
@@ -269,7 +268,7 @@ const projects = [
     location: 'Ethiopia',
     org: 'UNICEF / CWG',
     summary:
-      'Quarterly operational dashboards tracking CERF-funded MPC allocations ($3.20M across 185K beneficiaries) for the Ethiopia Cash Working Group.',
+      'Led monitoring of CERF-funded anticipatory cash in Ethiopia, designed to protect vulnerable households with children and breastfeeding mothers ahead of expected drought and flood: USD 3.2 million reaching 185,000 people through four implementing agencies in Somali, SNNP and Oromia. Covered field data collection, monitoring and impact measurement.',
     challenge:
       'The CWG needed visibility into CERF-funded cash programme progress across multiple partners but had no standardized tracking mechanism.',
     solution:
@@ -314,14 +313,14 @@ export default function ProjectsPage() {
   return (
     <div className="pt-24 pb-16">
       {/* Header */}
-      <section className="max-w-4xl mx-auto px-6 mb-12">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">
+      <section className="max-w-6xl mx-auto px-6 mb-12">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">
           Projects
         </p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee mb-6 leading-tight">
+        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-6 lg:text-5xl lg:leading-[54px]">
           Systems Built for Impact
         </h1>
-        <p className="text-lg text-coffee-light/80 max-w-2xl leading-relaxed">
+        <p className="text-lg text-coffee-light max-w-3xl leading-[30px]">
           Every project here was built in an active humanitarian response, designed under
           pressure, tested by real users, and measured by whether it actually changed how
           organizations make decisions.
@@ -329,7 +328,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* Filters */}
-      <section className="max-w-5xl mx-auto px-6 mb-12">
+      <section className="max-w-6xl mx-auto px-6 mb-12">
         <div className="flex flex-col gap-4">
           {/* Pillar Filter */}
           <div>
@@ -387,7 +386,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* Project Cards */}
-      <section className="max-w-5xl mx-auto px-6">
+      <section className="max-w-6xl mx-auto px-6">
         <div className="space-y-12">
           {filtered.map((project, i) => (
             <article
@@ -580,8 +579,8 @@ export default function ProjectsPage() {
 
       {/* What Colleagues Say */}
       <section className="mb-16 mt-16">
-        <div className="max-w-4xl mx-auto px-6 mb-6">
-          <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">What Colleagues Say</p>
+        <div className="max-w-6xl mx-auto px-6 mb-6">
+          <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">What Colleagues Say</p>
         </div>
         <TestimonialRow
           testimonials={[

@@ -13,12 +13,12 @@ export default function FounderJourneyPage() {
   return (
     <div className="pt-24 pb-16">
       {/* ═══ HERO ═══ */}
-      <section className="max-w-4xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Founder Journey</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee mb-8 leading-tight">
+      <section className="max-w-6xl mx-auto px-6 mb-20">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Founder Journey</p>
+        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-8 lg:text-5xl lg:leading-[54px]">
           From Crisis Data to African Commerce
         </h1>
-        <div className="prose prose-lg max-w-none text-coffee-light/80 leading-relaxed space-y-6">
+        <div className="prose prose-lg max-w-3xl text-coffee-light/80 leading-relaxed space-y-6">
           <p>
             A decade of building humanitarian data systems across six countries taught me something I couldn't have learned in Silicon Valley. I watched teams use geospatial intelligence to predict crises, trust infrastructure to move cash through markets that didn't exist on formal networks, and real-time data systems coordinate responses across 200+ organizations in the world's most fragmented operating environments.
           </p>
@@ -32,11 +32,11 @@ export default function FounderJourneyPage() {
       </section>
 
       {/* ═══ THE THESIS ═══ */}
-      <section className="max-w-4xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">The Thesis</p>
+      <section className="max-w-6xl mx-auto px-6 mb-20">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">The Thesis</p>
         <h2 className="font-serif text-3xl md:text-4xl text-coffee mb-12">Why Africa's Informal Economies Need Tech-Native Founders</h2>
 
-        <div className="prose prose-lg max-w-none text-coffee-light/80 leading-relaxed space-y-8">
+        <div className="prose prose-lg max-w-3xl text-coffee-light/80 leading-relaxed space-y-8">
           <p>
             Africa's informal commerce is a $2.3 trillion economy operating almost entirely offline. Street traders, market vendors, service professionals, and micro-entrepreneurs move more capital through person-to-person transactions than most formal financial institutions touch. Yet this entire ecosystem remains invisible to formal data systems, inaccessible to digital platforms, and unprotected by the infrastructure that digitized commerce in other regions.
           </p>
@@ -53,8 +53,8 @@ export default function FounderJourneyPage() {
       </section>
 
       {/* ═══ THE VENTURES ═══ */}
-      <section className="max-w-5xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">The Ventures</p>
+      <section className="max-w-6xl mx-auto px-6 mb-20">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">The Ventures</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* VENDOH CARD */}
@@ -150,8 +150,8 @@ export default function FounderJourneyPage() {
       </section>
 
       {/* ═══ HUMANITARIAN INSIGHTS ═══ */}
-      <section className="max-w-4xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Field Lessons</p>
+      <section className="max-w-6xl mx-auto px-6 mb-20">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Field Lessons</p>
         <h2 className="font-serif text-3xl md:text-4xl text-coffee mb-12">What Humanitarian Tech Taught Me About Building for Africa</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -228,11 +228,11 @@ export default function FounderJourneyPage() {
 
       {/* ═══ VISION, Dark Section ═══ */}
       <section className="bg-coffee text-white py-20 mb-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.3em] text-dusty-orange font-semibold mb-3">The Vision</p>
+        <div className="max-w-6xl mx-auto px-6">
+          <p className="text-xs uppercase tracking-[0.3em] text-dusty-orange-dark font-semibold mb-3">The Vision</p>
           <h2 className="font-serif text-3xl md:text-4xl text-white mb-8">Building the Infrastructure Layer for African Commerce</h2>
 
-          <div className="prose prose-lg max-w-none text-beige-400 leading-relaxed space-y-6">
+          <div className="prose prose-lg max-w-3xl text-beige-400 leading-relaxed space-y-6">
             <p>
               MAKKET and Vendoh are not just startups. They represent a thesis: Africa's informal economies can be digitized by founders who understand the operational terrain. The analytical frameworks that predict humanitarian crises can model market dynamics. The geospatial tools that map disaster risk can map commercial opportunity. The voice interfaces that serve crisis-affected populations can serve market traders. The trust infrastructure built for cash transfers can secure payment flows between strangers in markets.
             </p>
@@ -247,7 +247,7 @@ export default function FounderJourneyPage() {
       </section>
 
       {/* ═══ CTA ═══ */}
-      <section className="max-w-4xl mx-auto px-6 text-center">
+      <section className="max-w-6xl mx-auto px-6 text-center">
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/blog"

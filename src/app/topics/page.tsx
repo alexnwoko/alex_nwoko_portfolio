@@ -80,19 +80,19 @@ export default function TopicsIndexPage() {
     <div className="pt-24 pb-16">
       <JsonLd data={jsonLd} />
 
-      <section className="max-w-4xl mx-auto px-6 mb-16">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Topics</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee mb-6 leading-tight">
+      <section className="max-w-6xl mx-auto px-6 mb-16">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Topics</p>
+        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-6 lg:text-5xl lg:leading-[54px]">
           Five threads running through a decade of work
         </h1>
-        <p className="text-lg text-coffee-light/80 max-w-2xl leading-relaxed">
+        <p className="text-lg text-coffee-light max-w-3xl leading-[30px]">
           Curated entry points into the corpus. Each topic hub pulls together
           the essays, technical pieces, and field reflections that belong
           together, and adds a short orientation for anyone landing cold.
         </p>
       </section>
 
-      <section className="max-w-5xl mx-auto px-6">
+      <section className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {TOPICS.map((topic) => {
             const accent = PILLAR_ACCENT[topic.slug] ?? '#C4703F'

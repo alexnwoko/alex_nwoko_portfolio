@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import JsonLd from '@/components/JsonLd'
+import Link from 'next/link'
+import { AREAS } from '@/lib/areas'
 import Testimonial, { TestimonialRow } from '@/components/Testimonial'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Expertise · Data Analytics, GIS, Climate & DRR, Cash — Alex Nwoko' },
+  title: { absolute: 'Expertise · Data Systems, Climate Risk, Cash and Agentic AI — Alex Nwoko' },
   description:
-    'Four pillars of humanitarian practice: Data Analytics and Information Management, GIS and Remote Sensing, Climate Analytics and DRR, Cash Programming.',
+    'Six areas of work: data systems, climate and disaster risk, preparedness, cash transfers, programme coordination and agentic AI.',
   alternates: { canonical: 'https://alexnwoko.com/expertise' },
 }
 
@@ -18,100 +20,18 @@ const BREADCRUMB_JSON_LD = {
   ],
 }
 
-const pillars = [
-  {
-    id: 'data-analytics',
-    icon: '📊',
-    color: '#009EDB',
-    title: 'Data Analytics & Information Management',
-    subtitle: 'The backbone of every humanitarian response',
-    overview: 'I design and build the information management systems that humanitarian organizations depend on to coordinate their response. This isn\'t about dashboards, it\'s about complete data ecosystems that transform raw partner reporting into actionable intelligence for decision-makers at every level.',
-    capabilities: [
-      'Humanitarian reporting platforms (ReportHub)',
-      'Multi-cluster data architecture and pipeline design',
-      'Power BI & Tableau analytical dashboards with advanced DAX',
-      'KoboToolbox form design and data collection systems',
-      'Partner coordination and data sharing frameworks',
-      'AI-enabled secondary data analysis (deployed DEEP platform)',
-      'Situation analysis and needs assessment coordination',
-    ],
-    tools: ['Power BI', 'Python', 'KoboToolbox', 'DEEP', 'Tableau', 'Excel/VBA', 'SQL'],
-    impact: 'Supported 200+ organizations across six countries with reporting platforms, analytical frameworks, and coordination mechanisms.',
-  },
-  {
-    id: 'gis',
-    icon: '🗺️',
-    color: '#7B4B94',
-    title: 'GIS & Remote Sensing',
-    subtitle: 'Mapping risk, tracking change, guiding response',
-    overview: 'Geospatial analysis is the connective tissue of humanitarian operations, it turns abstract data into spatial intelligence that shows where people are, where risks are concentrated, and where resources need to go. I build platforms that make this intelligence accessible to non-technical decision-makers.',
-    capabilities: [
-      'Multi-hazard geospatial platforms (HSDC)',
-      'Satellite imagery analysis and change detection',
-      'Flood exposure and displacement estimation',
-      'Settlement mapping and population analysis',
-      'Accessibility and logistics mapping',
-      'GeoAI applications for humanitarian contexts',
-      'Web-based interactive mapping platforms',
-    ],
-    tools: ['ArcGIS Pro', 'QGIS', 'Google Earth Engine', 'Python/GeoPandas', 'Leaflet.js', 'Mapbox GL JS', 'PostGIS'],
-    impact: 'Led the development and deployment of HSDC, Afghanistan\'s first integrated multi-hazard geospatial analysis and forecasting system.',
-  },
-  {
-    id: 'climate',
-    icon: '🌍',
-    color: '#C4703F',
-    title: 'Climate Analytics & DRR / Anticipatory Action',
-    subtitle: 'Shifting from reactive response to predictive action',
-    overview: "The humanitarian sector spends billions responding to disasters after they strike. I build the systems that enable anticipatory action, using climate data, early warning indicators and pre-agreed triggers to initiate response before crises escalate. This work now sits at a global scale: as Global Disaster Data Expert at UNDRR Bonn, I bring the disaster-risk perspective to DELTA Resilience, UNDRR's system for tracking disaster losses and damages, and frame how its losses and damages record is enriched to drive predictable climate action, early warning, emergency response, and long-term resilience and recovery, so climate and forecast triggers can be calibrated against validated local impacts.",
-    capabilities: [
-      'Cascade-aware anticipatory action windows, impact thresholds, recurrence profiles and backtest data derived from validated loss records against hazard cascade chains',
-      'Hazard Information Profiles (HIPs 2025) methodology, linking hazardous events, disaster events and disaster records',
-      'Climate trigger threshold development',
-      'Early warning system integration',
-      'Drought, flood, and earthquake risk modeling',
-      'Anticipatory action framework design',
-      'IPC/food security trend analysis',
-      'Multi-hazard risk assessment platforms',
-      'Climate vulnerability mapping',
-    ],
-    tools: ['Python', 'Google Earth Engine', 'Climate Data Store', 'IPC Tools', 'CHIRPS/FEWS NET', 'HDX'],
-    impact: 'Currently bringing the disaster-risk perspective to DELTA Resilience at UNDRR Bonn, including the methodology linking hazardous events, disaster events and disaster records against the Hazard Information Profiles 2025, with cascade chains built with 79 hazard types.',
-  },
-  {
-    id: 'cash',
-    icon: '💰',
-    color: '#8B3A2F',
-    title: 'Humanitarian Cash Transfer Programming',
-    subtitle: 'Measuring what matters in cash-based response',
-    overview: 'Cash is the fastest-growing modality in humanitarian response, but measuring its impact remains a challenge. I build the data systems, post-distribution monitoring frameworks, delivery tracking dashboards, and inter-agency analytical tools, that ensure cash programs reach the most vulnerable and achieve their intended outcomes.',
-    capabilities: [
-      'Post-distribution monitoring framework design',
-      'Inter-agency cash impact meta-analysis',
-      'Cash delivery and payment tracking dashboards',
-      'Market monitoring and price analysis',
-      'Beneficiary data management systems',
-      'Cash Working Group coordination and reporting',
-      'Multi-purpose cash assessment tools',
-    ],
-    tools: ['Power BI', 'Python', 'KoboToolbox', 'Excel/VBA', 'ODK', 'SCOPE', 'RedRose'],
-    impact: 'Designed the first inter-agency PDM meta-analysis framework, unifying over 1,500 household surveys from multiple agencies in Ethiopia.',
-  },
-]
-
 export default function ExpertisePage() {
   return (
     <div className="pt-24 pb-16">
       <JsonLd data={BREADCRUMB_JSON_LD} />
-      {/* Header */}
-      <section className="max-w-4xl mx-auto px-6 mb-16">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Expertise</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee mb-6 leading-tight">
-          Four Pillars of Practice
-        </h1>
-        <p className="text-lg text-coffee-light/80 max-w-2xl leading-relaxed">
-          A decade of humanitarian work distilled into four interconnected domains. Each pillar reinforces the others, data analytics powers GIS platforms, climate analysis drives anticipatory cash, and cash monitoring feeds back into data systems.
-        </p>
+      <section className="mx-auto max-w-6xl px-6 pb-10 lg:pt-8">
+        <h1 className="mb-4 font-serif text-[34px] leading-10 text-coffee lg:text-5xl lg:leading-[54px]">Six areas of work, built on data and evidence</h1>
+        <p className="max-w-3xl text-lg leading-[30px] text-coffee-light">Each area feeds the next. Loss and risk data informs preparedness, preparedness shapes cash and programme decisions, and the data systems hold it all together.</p>
+        <nav aria-label="Areas of work" className="mt-7 flex flex-wrap gap-2.5">
+          {AREAS.map((a) => (
+            <a key={a.id} href={`#${a.id}`} className="rounded-full border border-beige-400 bg-white px-4 py-2.5 text-sm font-medium text-coffee hover:border-dusty-orange">{a.title}</a>
+          ))}
+        </nav>
       </section>
 
       {/* Testimonial, top */}
@@ -124,63 +44,23 @@ export default function ExpertisePage() {
         variant="accent"
       />
 
-      {/* Pillar Deep Dives */}
-      {pillars.map((pillar, i) => (
-        <section
-          key={pillar.id}
-          id={pillar.id}
-          className={`py-20 ${i % 2 === 0 ? '' : 'bg-beige-200/50'}`}
-        >
-          <div className="max-w-5xl mx-auto px-6">
-            <div className="flex items-start gap-4 mb-6">
-              <span className="text-4xl">{pillar.icon}</span>
-              <div>
-                <h2 className="font-serif text-3xl text-coffee">{pillar.title}</h2>
-                <p className="text-dusty-orange font-medium">{pillar.subtitle}</p>
-              </div>
+      {AREAS.map((a, i) => (
+        <section key={a.id} id={a.id} className={`py-10 lg:py-14 ${i % 2 ? 'bg-beige-200/60' : ''}`}>
+          <div className="mx-auto grid max-w-6xl gap-6 px-6 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <h2 className="border-l-4 pl-4 font-serif text-[26px] leading-8 text-coffee lg:text-[32px] lg:leading-[38px]" style={{ borderColor: a.colour }}>{a.title}</h2>
+              <p className="mt-4 leading-[26px] text-coffee-light">{a.text}</p>
+              <p className="mt-3 text-sm font-semibold leading-5 text-dusty-orange-dark">{a.where}</p>
+              {a.id === 'climate' && <Link href="/expertise/climate" className="mt-4 inline-block font-semibold text-dusty-orange-dark underline underline-offset-4">See climate and disaster risk work</Link>}
+              {a.id === 'agentic-ai' && <Link href="/innovations" className="mt-4 inline-block font-semibold text-dusty-orange-dark underline underline-offset-4">See the products</Link>}
             </div>
-
-            <p className="text-coffee-light/80 leading-relaxed max-w-3xl mb-10">{pillar.overview}</p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-              {/* Capabilities */}
-              <div className="bg-white rounded-2xl p-8 border border-beige-300">
-                <h3 className="font-serif text-lg text-coffee mb-4">Core Capabilities</h3>
-                <ul className="space-y-2">
-                  {pillar.capabilities.map((cap) => (
-                    <li key={cap} className="flex items-start gap-2 text-sm text-coffee-muted">
-                      <span style={{ color: pillar.color }} className="mt-0.5">&#9656;</span>
-                      {cap}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Tools & Impact */}
-              <div className="space-y-6">
-                <div className="bg-white rounded-2xl p-8 border border-beige-300">
-                  <h3 className="font-serif text-lg text-coffee mb-4">Tools & Technologies</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {pillar.tools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="text-xs px-3 py-1.5 rounded-full border text-coffee-muted"
-                        style={{ borderColor: pillar.color + '40' }}
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div
-                  className="rounded-2xl p-8 text-white"
-                  style={{ backgroundColor: pillar.color }}
-                >
-                  <h3 className="font-serif text-lg mb-2">Impact Highlight</h3>
-                  <p className="text-sm leading-relaxed opacity-90">{pillar.impact}</p>
-                </div>
-              </div>
+            <div className="rounded-xl border border-beige-300 border-t-4 bg-white p-5 lg:col-span-7 lg:p-7" style={{ borderTopColor: a.colour }}>
+              <h3 className="font-serif text-xl text-coffee">What I do</h3>
+              <ul className="mt-3 space-y-2.5">
+                {a.does.map((d) => <li key={d} className="border-l-2 border-dusty-orange pl-4 leading-6 text-coffee-light">{d}</li>)}
+              </ul>
+              <h3 className="mt-6 font-serif text-xl text-coffee">Tools and methods</h3>
+              <p className="mt-2 leading-6 text-coffee-light">{a.tools.join(', ')}</p>
             </div>
           </div>
         </section>
@@ -188,8 +68,8 @@ export default function ExpertisePage() {
 
       {/* What Supervisors Say */}
       <section className="py-16">
-        <div className="max-w-4xl mx-auto px-6 mb-6">
-          <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">What Supervisors Say</p>
+        <div className="max-w-6xl mx-auto px-6 mb-6">
+          <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">What Supervisors Say</p>
         </div>
         <TestimonialRow
           testimonials={[

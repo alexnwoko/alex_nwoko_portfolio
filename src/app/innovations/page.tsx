@@ -157,7 +157,7 @@ const innovations = [
     status: 'Completed & Adopted',
     statusColor: '#2D8B4E',
     tagline:
-      'The first inter-agency PDM meta-analysis methodology, a 9-pillar framework unifying fragmented cash impact data.',
+      'An inter-agency PDM analysis methodology, a 9-pillar framework unifying fragmented cash impact data.',
     problem:
       'Cash Working Groups worldwide lack a standardised, reproducible method to measure collective impact across partners. Each partner uses different instruments, sampling approaches, and reporting formats.',
     vision:
@@ -176,8 +176,8 @@ const innovations = [
       'GitHub (open-source pipeline)',
     ],
     metrics: [
-      'Over 1,500 households analysed',
-      '5 organisations unified',
+      'Over 1,500 households surveyed',
+      'Multiple agencies, one method',
       'Adopted by Ethiopia CWG',
       'Open-source replicable pipeline',
     ],
@@ -190,25 +190,25 @@ export default function InnovationsPage() {
     <div className="pt-24 pb-16">
       <JsonLd data={BREADCRUMB_JSON_LD} />
       {/* Header */}
-      <section className="max-w-4xl mx-auto px-6 mb-16">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">
+      <section className="max-w-6xl mx-auto px-6 mb-16">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">
           Innovation
         </p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee mb-6 leading-tight">
+        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-6 lg:text-5xl lg:leading-[54px]">
           Building the Future of Humanitarian Intelligence
         </h1>
-        <p className="text-lg text-coffee-light/80 max-w-2xl leading-relaxed">
+        <p className="text-lg text-coffee-light max-w-3xl leading-[30px]">
           Systems and platforms I am actively designing to advance how humanitarian
           organisations collect, analyse, and act on data. Each project builds on a decade
           of operational experience to solve problems I&rsquo;ve encountered firsthand.
         </p>
-        <p className="text-lg text-coffee-light/80 max-w-2xl leading-relaxed mt-4">
+        <p className="text-lg text-coffee-light max-w-3xl leading-[30px] mt-4">
           The next horizon is coordinated AI integration into DELTA Resilience at UNDRR: AI agents, chatbots, GeoAI and retrieval-augmented generation for disaster event reporting, built and reviewed across work lanes under one protocol in which every critical design choice starts with research and every document passes an expert panel review.
         </p>
       </section>
 
       {/* Innovation Cards */}
-      <section className="max-w-5xl mx-auto px-6">
+      <section className="max-w-6xl mx-auto px-6">
         <div className="space-y-16">
           {innovations.map((project) => (
             <article

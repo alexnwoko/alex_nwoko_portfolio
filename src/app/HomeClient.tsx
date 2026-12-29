@@ -1,106 +1,16 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import DeltaAtUNDRR from '@/components/DeltaAtUNDRR'
 import LogoStrip, { CLUSTER_LOGOS, PARTNER_LOGOS } from '@/components/LogoStrip'
 import ServicesInfographic from '@/components/ServicesInfographic'
 import Testimonial, { TestimonialRow } from '@/components/Testimonial'
 import WorkSamplesMarquee from '@/components/WorkSamplesMarquee'
-
-/* ───────── Pillar icons (inline SVG, stroke follows pillar color) ───────── */
-type PillarIconName = 'chart' | 'map' | 'globe' | 'coins'
-function PillarIcon({ name, color }: { name: PillarIconName; color: string }) {
-  const shared = {
-    width: 40,
-    height: 40,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: color,
-    strokeWidth: 1.75,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-    'aria-hidden': true,
-  }
-  switch (name) {
-    case 'chart':
-      return (
-        <svg {...shared}>
-          <path d="M3 3v18h18" />
-          <rect x="7" y="12" width="3" height="6" fill={color} fillOpacity="0.15" />
-          <rect x="12" y="7" width="3" height="11" fill={color} fillOpacity="0.15" />
-          <rect x="17" y="14" width="3" height="4" fill={color} fillOpacity="0.15" />
-        </svg>
-      )
-    case 'map':
-      return (
-        <svg {...shared}>
-          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-          <line x1="9" y1="3" x2="9" y2="18" />
-          <line x1="15" y1="6" x2="15" y2="21" />
-        </svg>
-      )
-    case 'globe':
-      return (
-        <svg {...shared}>
-          <circle cx="12" cy="12" r="9" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <path d="M12 3a13 13 0 0 1 4 9 13 13 0 0 1-4 9 13 13 0 0 1-4-9 13 13 0 0 1 4-9z" />
-        </svg>
-      )
-    case 'coins':
-      return (
-        <svg {...shared}>
-          <circle cx="9" cy="10" r="6" />
-          <path d="M14.5 10.5a6 6 0 0 1 5.5 5.9 6 6 0 0 1-9.5 4.7" />
-          <path d="M7.5 8v4h3" />
-        </svg>
-      )
-  }
-}
+import { AREAS } from '@/lib/areas'
 
 /* ───────── Data ───────── */
-const pillars: {
-  id: string
-  title: string
-  color: string
-  icon: PillarIconName
-  desc: string
-  href: string
-}[] = [
-  {
-    id: 'data',
-    title: 'Data Analytics & Information Management',
-    color: '#009EDB',
-    icon: 'chart',
-    desc: 'Designing reporting platforms, analytical frameworks, and data pipelines that transform raw humanitarian data into actionable intelligence for decision-makers.',
-    href: '/expertise#data-analytics',
-  },
-  {
-    id: 'gis',
-    title: 'GIS & Remote Sensing',
-    color: '#7B4B94',
-    icon: 'map',
-    desc: 'Building geospatial analysis tools and multi-hazard platforms that map risk, track displacement, and guide resource allocation across complex emergencies.',
-    href: '/expertise#gis',
-  },
-  {
-    id: 'climate',
-    title: 'Climate Analytics & DRR',
-    color: '#C4703F',
-    icon: 'globe',
-    desc: 'Developing early warning systems, climate trigger thresholds, and anticipatory action frameworks that shift humanitarian response from reactive to predictive.',
-    href: '/expertise#climate',
-  },
-  {
-    id: 'cash',
-    title: 'Humanitarian Cash Programming',
-    color: '#8B3A2F',
-    icon: 'coins',
-    desc: 'Creating post-distribution monitoring frameworks, cash delivery dashboards, and inter-agency impact assessments that ensure cash reaches the most vulnerable.',
-    href: '/expertise#cash',
-  },
-]
 
 const stats = [
   { value: 200, suffix: '+', label: 'Organizations Supported' },
@@ -128,14 +38,14 @@ const featuredProjects = [
     title: 'PDM Meta-Analysis Framework',
     pillar: 'cash',
     pillarColor: '#8B3A2F',
-    desc: 'First-ever inter-agency cash impact assessment unifying over 1,500 household surveys from multiple agencies in Ethiopia.',
+    desc: 'Inter-agency cash monitoring with multiple agencies in the Ethiopia Cash Working Group, covering over 1,500 households.',
     tags: ['Cash Programming', 'Power BI', 'Python'],
   },
 ]
 
 /* ───────── Counter Hook ───────── */
 function useCounter(target: number, duration = 2000, startOnView = true) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(target)
   const ref = useRef<HTMLDivElement>(null)
   const started = useRef(false)
 
@@ -197,85 +107,86 @@ function StatCard({ stat }: { stat: typeof stats[0] }) {
   )
 }
 
+
+const LITERACY = [
+  { name: 'Assess', text: 'Surveyed 150 humanitarian staff in Afghanistan on their data and assessment gaps in 2023, then ran a data literacy training needs assessment in 2024.', href: '', link: '' },
+  { name: 'Train', text: 'Launched a data literacy programme that trained over 1,200 government and humanitarian staff in Afghanistan, with sessions in Pashto and Dari. Trained over 170 UNICEF staff and partners in Ethiopia.', href: 'https://immap.org/news-and-stories/strengthening-humanitarian-capacities-in-afghanistan-with-reporthub', link: 'Read about the programme' },
+  { name: 'Scale', text: 'Developed e-learning with UNITAR on tracking hazardous events and disaster losses, for governments and their partners.', href: 'https://event.unitar.org/full-catalog/tracking-hazardous-events-and-disaster-losses-and-damages-delta-resilience', link: 'See the course' },
+]
+const PRODUCTS = [
+  { name: 'Multi-agent orchestration', text: 'Set up specialised agents with clear roles, a shared decision log, and rules for when to escalate to a person.' },
+  { name: 'Agentic software engineering', text: 'From requirements and data models to working software, with automated tests and human approval before release.' },
+  { name: 'AI governance and evaluation', text: 'Independent review agents, written pass or fail checks, and confidence thresholds before a recommendation is used.' },
+  { name: 'Product management', text: 'User research, requirements, roadmaps and release gates. Founder and product lead of Vendoh and Makket (in development), and builder of the AISA prototype.' },
+]
+
 /* ───────── Home Page ───────── */
 export default function Home() {
   const aboutFade = useFadeIn()
-  const pillarsFade = useFadeIn()
 
   return (
     <>
-      {/* ═══ HERO ═══ */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Subtle background pattern */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, #3D2B1F 1px, transparent 0)`,
-          backgroundSize: '40px 40px',
-        }} />
-
-        <div className="relative max-w-4xl mx-auto px-6 text-center pt-20">
-          <div className="flex items-center justify-center gap-2 mb-6 animate-fade-in-up">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs text-green-700 font-medium">Open to Opportunities</span>
+      <section className="pt-[88px] pb-12 lg:pt-32">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid gap-x-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <div className="mb-4 flex items-center gap-3 lg:mb-3 lg:block">
+                <Image src="/images/alex-nwoko-headshot.jpg" alt="" width={72} height={72} className="h-[72px] w-[72px] rounded-full object-cover lg:hidden" />
+                <div>
+                  <p className="text-xl font-semibold leading-6 text-coffee lg:leading-7">Alex Nwoko</p>
+                  <p className="text-[13px] font-medium leading-[18px] text-dusty-orange-dark lg:text-base lg:leading-6">Data systems, programme coordination and agentic AI</p>
+                </div>
+              </div>
+              <h1 className="mb-3 font-serif text-[30px] leading-[35px] text-coffee lg:mb-5 lg:text-[44px] lg:leading-[50px]">Data systems architect for climate, disaster risk, humanitarian and development programmes</h1>
+              <p className="mb-3 font-semibold leading-6 text-coffee lg:mb-4 lg:text-lg lg:leading-7">Global Disaster Data Expert working on the DELTA Resilience platform in the data team in UNDRR&rsquo;s Bonn office.</p>
+              <p className="mb-5 leading-6 text-coffee-light lg:mb-7 lg:text-lg lg:leading-[30px]">I design the data systems and coordinate the programmes that depend on them. Since 2017 I have worked with UNDRR, UNICEF, IOM, FAO and iMMAP in Germany, Ethiopia, Bangladesh, Switzerland, Nigeria and Afghanistan.</p>
+              <div className="flex flex-col gap-3 lg:flex-row lg:gap-4">
+                <Link href="/projects" className="inline-flex h-12 items-center justify-center rounded-lg bg-gradient-to-r from-dusty-orange to-darkred px-7 text-[15px] font-semibold text-white lg:h-[52px]">See my work</Link>
+                <Link href="/about#career" className="inline-flex h-12 items-center justify-center rounded-lg border-2 border-coffee/30 px-7 text-[15px] font-semibold text-coffee lg:h-[52px]">Career history</Link>
+              </div>
+            </div>
+            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+              <Image src="/images/alex-nwoko-headshot.jpg" alt="Alex Nwoko" width={360} height={360} priority className="h-[360px] w-[360px] rounded-2xl border border-beige-300 object-cover" />
+            </div>
           </div>
-          <p className="text-xs uppercase tracking-[0.3em] text-dusty-orange font-semibold mb-6 animate-fade-in-up">
-            Data Analytics &middot; GIS &amp; Remote Sensing &middot; Climate &amp; DRR &middot; Cash Programming &middot; Innovation &middot; Program Leadership
-          </p>
-          <p className="text-xs uppercase tracking-[0.2em] text-coffee-muted font-medium mb-4 animate-fade-in-up delay-75">
-            Global Disaster Data Expert, UNDRR Bonn &middot; DELTA Resilience data team
-          </p>
-          <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-coffee leading-[1.15] mb-8 animate-fade-in-up delay-100">
-            Building the data systems behind{' '}
-            <span className="gradient-text">disaster risk reduction, development programmes, and humanitarian action</span>
-          </h1>
-          <p className="text-lg md:text-xl text-coffee-light/80 max-w-2xl mx-auto mb-8 leading-relaxed animate-fade-in-up delay-200">
-            I design and coordinate the data platforms, geospatial intelligence, disaster risk tools, information management and cash programming frameworks that UN agencies, national governments, and humanitarian partners depend on to make decisions that change lives, across six countries, multi-million-dollar portfolios, and a decade at the intersection of disaster risk, development, and humanitarian action. Currently in Bonn, bringing the disaster-risk perspective to DELTA Resilience, UNDRR&rsquo;s system for tracking disaster losses and damages across 85 countries, and framing how its losses and damages record is enriched to drive predictable climate action, early warning, emergency response, and long-term resilience and recovery.
-          </p>
-
-          {/* Core Skill Tags */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10 animate-fade-in-up delay-250 max-w-3xl mx-auto">
-            {[
-              { label: 'Data Analytics & IM', color: '#009EDB' },
-              { label: 'Performance Monitoring', color: '#009EDB' },
-              { label: 'GIS & Remote Sensing', color: '#7B4B94' },
-              { label: 'GeoAI', color: '#7B4B94' },
-              { label: 'Climate Risk Monitoring', color: '#C4703F' },
-              { label: 'Early Warning Systems', color: '#C4703F' },
-              { label: 'Anticipatory Action', color: '#C4703F' },
-              { label: 'Disaster Risk Reduction', color: '#C4703F' },
-              { label: 'Cash Transfer Programming', color: '#8B3A2F' },
-              { label: 'Targeting & PDM', color: '#8B3A2F' },
-              { label: 'Program Management', color: '#3D2B1F' },
-              { label: 'Generative AI & NLP', color: '#3D2B1F' },
-            ].map((tag) => (
-              <span
-                key={tag.label}
-                className="text-[11px] px-3 py-1.5 rounded-full border font-medium"
-                style={{ borderColor: tag.color + '50', color: tag.color }}
-              >
-                {tag.label}
-              </span>
+          <h2 className="mt-10 font-serif text-2xl leading-8 text-coffee lg:mt-12 lg:text-[28px]">Six areas of work, built on data and evidence</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {AREAS.map((a) => (
+              <li key={a.title} data-proof className="rounded-xl border border-beige-300 border-t-4 bg-white p-5" style={{ borderTopColor: a.colour }}>
+                <h3 className="font-serif text-[21px] leading-7 text-coffee"><Link href={`/expertise#${a.id}`} className="underline-offset-4 hover:underline">{a.title}</Link></h3>
+                <p className="mt-1.5 text-[15px] leading-[22px] text-coffee-light">{a.text}</p>
+                <p className="mt-2 text-[13px] font-semibold leading-[18px] text-dusty-orange-dark">{a.where}</p>
+              </li>
             ))}
+          </ul>
+          <div data-proof className="mt-3 rounded-xl border border-beige-300 bg-white p-5 lg:mt-5 lg:p-7">
+            <h3 className="font-serif text-[26px] leading-8 text-coffee">Data literacy and training</h3>
+            <ul className="mt-3 grid gap-x-8 gap-y-4 lg:grid-cols-3">
+              {LITERACY.map((x) => (
+                <li key={x.name} className="border-l-2 border-dusty-orange pl-4">
+                  <p className="font-semibold leading-6 text-coffee">{x.name}</p>
+                  <p className="text-[15px] leading-[22px] text-coffee-light">{x.text}</p>
+                  {x.href && <a href={x.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[15px] font-semibold text-dusty-orange-dark underline underline-offset-4">{x.link}</a>}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-300">
-            <Link
-              href="/projects"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-gradient-to-r from-dusty-orange to-darkred text-white rounded-lg font-medium text-sm hover:-translate-y-0.5 hover:shadow-lg transition-all"
-            >
-              View My Work
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex items-center justify-center px-8 py-3.5 border-2 border-coffee/20 text-coffee rounded-lg font-medium text-sm hover:border-dusty-orange hover:text-dusty-orange hover:-translate-y-0.5 transition-all"
-            >
-              Read My Story
-            </Link>
-          </div>
-
-          {/* Scroll indicator */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-            <div className="w-6 h-10 border-2 border-coffee/20 rounded-full flex items-start justify-center p-1.5">
-              <div className="w-1.5 h-3 bg-dusty-orange/60 rounded-full" />
+          <div data-proof className="mt-3 rounded-xl border border-beige-300 bg-beige-100 p-5 lg:mt-5 lg:p-7">
+            <div className="grid gap-5 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <p className="text-[13px] font-semibold text-dusty-orange-dark">Across all six areas</p>
+                <h3 className="mt-1 font-serif text-[26px] leading-8 text-coffee">Agentic AI leadership and product development</h3>
+                <p className="mt-2 text-[15px] leading-[22px] text-coffee-light">I lead teams of AI agents through data, software and product work. Agents do the building and checking. A person makes the decisions.</p>
+                <Link href="/innovations" className="mt-3 inline-block text-[15px] font-semibold text-dusty-orange-dark underline underline-offset-4">See the products</Link>
+              </div>
+              <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:col-span-8">
+                {PRODUCTS.map((x) => (
+                  <li key={x.name} className="border-l-2 border-dusty-orange pl-4">
+                    <p className="font-semibold leading-6 text-coffee">{x.name}</p>
+                    <p className="text-sm leading-5 text-coffee-light">{x.text}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -325,37 +236,6 @@ export default function Home() {
           <p className="text-xs text-coffee-muted/70 italic text-center mt-4 px-6">
             Hover to pause. Click to enlarge.
           </p>
-        </div>
-      </section>
-
-      {/* ═══ EXPERTISE PILLARS ═══ */}
-      <section className="pt-12 pb-24">
-        <div
-          ref={pillarsFade.ref}
-          className={`max-w-6xl mx-auto px-6 transition-all duration-700 ${pillarsFade.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-        >
-          <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Expertise</p>
-          <h2 className="font-serif text-3xl md:text-4xl text-coffee mb-4">Four Pillars of Practice</h2>
-          <p className="text-coffee-muted max-w-2xl mb-12">
-            A decade of humanitarian work distilled into four interconnected domains, each reinforcing the others, together forming a complete approach to crisis information architecture.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {pillars.map((pillar) => (
-              <Link
-                key={pillar.id}
-                href={pillar.href}
-                className="card-hover bg-white rounded-2xl p-8 border border-beige-300 group"
-                style={{ borderTopColor: pillar.color, borderTopWidth: '3px' }}
-              >
-                <span className="mb-4 block"><PillarIcon name={pillar.icon} color={pillar.color} /></span>
-                <h3 className="font-serif text-xl text-coffee mb-3 group-hover:text-dusty-orange transition-colors">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm text-coffee-muted leading-relaxed">{pillar.desc}</p>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 

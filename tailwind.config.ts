@@ -49,7 +49,7 @@ const config: Config = {
       fontFamily: {
         serif: ['DM Serif Display', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        reading: ['Source Serif 4', 'Georgia', 'serif'],
+        reading: ['"Source Serif 4"', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
     },

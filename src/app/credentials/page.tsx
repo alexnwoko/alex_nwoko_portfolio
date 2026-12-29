@@ -324,15 +324,15 @@ export default function CredentialsPage() {
     <div className="pt-24 pb-16">
       <JsonLd data={CREDENTIALS_JSON_LD} />
       {/* Header */}
-      <section className="max-w-4xl mx-auto px-6 mb-16">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Credentials</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee mb-6 leading-tight">
+      <section className="max-w-6xl mx-auto px-6 mb-16">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Credentials</p>
+        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-6 lg:text-5xl lg:leading-[54px]">
           Education, Skills &amp; Affiliations
         </h1>
       </section>
 
       {/* Featured In */}
-      <section id="featured-in" className="max-w-4xl mx-auto px-6 mb-20 scroll-mt-24">
+      <section id="featured-in" className="max-w-6xl mx-auto px-6 mb-20 scroll-mt-24">
         <h2 className="font-serif text-2xl text-coffee mb-8">Featured In</h2>
         <div className="space-y-6">
           {featuredIn.map((f, i) => (
@@ -375,7 +375,7 @@ export default function CredentialsPage() {
       </section>
 
       {/* Education */}
-      <section className="max-w-4xl mx-auto px-6 mb-20">
+      <section className="max-w-6xl mx-auto px-6 mb-20">
         <h2 className="font-serif text-2xl text-coffee mb-8">Education</h2>
         <div className="space-y-6">
           {education.map((edu, i) => (
@@ -392,7 +392,7 @@ export default function CredentialsPage() {
       </section>
 
       {/* Professional Memberships */}
-      <section className="max-w-4xl mx-auto px-6 mb-20">
+      <section className="max-w-6xl mx-auto px-6 mb-20">
         <h2 className="font-serif text-2xl text-coffee mb-8">Professional Memberships</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {memberships.map((m, i) => (
@@ -406,7 +406,7 @@ export default function CredentialsPage() {
       </section>
 
       {/* Certifications */}
-      <section className="max-w-4xl mx-auto px-6 mb-20">
+      <section className="max-w-6xl mx-auto px-6 mb-20">
         <h2 className="font-serif text-2xl text-coffee mb-8">Professional Certifications</h2>
         <div className="space-y-8">
           {Object.entries(certifications).map(([category, { certs, color }]) => (
@@ -466,7 +466,7 @@ export default function CredentialsPage() {
       </section>
 
       {/* Technical Skills */}
-      <section className="max-w-4xl mx-auto px-6 mb-20">
+      <section className="max-w-6xl mx-auto px-6 mb-20">
         <h2 className="font-serif text-2xl text-coffee mb-8">Technical Skills</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {Object.entries(skills).map(([category, items]) => (
@@ -485,7 +485,7 @@ export default function CredentialsPage() {
       </section>
 
       {/* Frequently Asked — mirrors FAQPage JSON-LD above for answer-engine surfacing */}
-      <section className="max-w-4xl mx-auto px-6">
+      <section className="max-w-6xl mx-auto px-6">
         <h2 className="font-serif text-2xl text-coffee mb-8">Frequently Asked</h2>
         <div className="space-y-4">
           {credentialsFaqs.map((f, i) => (

@@ -29,7 +29,7 @@ const timeline = [
     role: 'Global Disaster Data Expert',
     org: 'UNDRR',
     location: 'Bonn, Germany',
-    desc: "Global Disaster Data Expert working on the DELTA Resilience platform in the data team in UNDRR's Bonn office. DELTA is UNDRR's system for tracking disaster losses and damages, designed to receive the DesInventar records of 85 countries. Bringing the disaster-risk perspective to its design and functionality: product definition and the national, regional and global instance model, the Analysis page and the Geoportal. Developed the methodology linking hazardous events, disaster events and disaster records against the Hazard Information Profiles 2025, including cascade chains built with 79 hazard types. Also framing how DELTA's losses and damages record is enriched with exposure, vulnerability, population and climate data from free and open sources to drive predictable climate action, early warning, emergency response, and long-term resilience and recovery, keeping every external value outside official national totals; and contributing to the disaster data ecosystem assessment methodologies and technical readiness assessments supporting the DELTA roll-out.",
+    desc: "Global Disaster Data Expert working on the DELTA Resilience platform in the data team in UNDRR's Bonn office. DELTA is UNDRR's system for tracking disaster losses and damages, designed to receive the DesInventar records of 85 countries. Bringing the disaster-risk perspective to its design and functionality: product definition and the national, regional and global instance model, the Analysis page and the Geoportal. Developed the methodology linking hazardous events, disaster events and disaster records using the Hazard Information Profiles 2025, including cascade chains built with 79 hazard types to improve early warning. Also framing how DELTA's losses and damages record is enriched with exposure, vulnerability, population and climate data from free and open sources to drive predictable climate action, early warning, emergency response, and long-term resilience and recovery, keeping every external value outside official national totals; and contributing to the disaster data ecosystem assessment methodologies and technical readiness assessments supporting the DELTA roll-out.",
     pillar: 'climate',
   },
   {
@@ -37,7 +37,7 @@ const timeline = [
     role: 'DRR Program Coordinator & Technical Advisor',
     org: 'iMMAP Afghanistan',
     location: 'Kabul, Afghanistan',
-    desc: 'Led a $9.7M USAID-funded DRR, disaster data, and capacity development programme spanning all four pillars: ReportHub for multi-cluster reporting (220+ orgs), HSDC for multi-hazard geospatial analysis, climate early warning and drought monitoring platforms, anticipatory action frameworks, Cash & Voucher Working Group IM support, and 1,200+ government and humanitarian staff trained in disaster data collection and analysis.',
+    desc: 'Led a $9.7M USAID-funded DRR, disaster data, and capacity development programme across data, geospatial, climate and cash work: ReportHub for multi-cluster reporting (220+ orgs), HSDC for multi-hazard geospatial analysis, climate early warning and drought monitoring platforms, anticipatory action frameworks, Cash & Voucher Working Group IM support, and 1,200+ government and humanitarian staff trained in disaster data collection and analysis.',
     pillar: 'climate',
   },
   {
@@ -45,7 +45,7 @@ const timeline = [
     role: 'IM & Analytics Specialist, Cash Transfer / Planning & Monitoring / Agriculture Cluster',
     org: 'FAO & UNICEF Ethiopia',
     location: 'Addis Ababa, Ethiopia',
-    desc: 'Across three consecutive assignments: developed the UNICEF Ethiopia IM Strategy, deployed geospatial tools for drought response mapping and community vulnerability assessment, integrated climate hazard and disaster impact analysis into cash-based programming and anticipatory action, and led the Ethiopia Cash Working Group\'s first inter-agency PDM meta-analysis and financial services provider assessments across Tigray.',
+    desc: 'Across three consecutive assignments: developed the UNICEF Ethiopia IM Strategy, deployed geospatial tools for drought response mapping and community vulnerability assessment, integrated climate hazard and disaster impact analysis into cash-based programming and anticipatory action, led monitoring of CERF-funded anticipatory cash, ahead of expected drought and flood, that reached 185,000 people through four agencies, surveyed over 1,500 households with the Ethiopia Cash Working Group, and trained over 170 UNICEF staff and partners.',
     pillar: 'cash',
   },
   {
@@ -69,7 +69,7 @@ const timeline = [
     role: 'IM & CBI Coordination Officer (P-2)',
     org: 'IOM Bangladesh',
     location: "Cox's Bazar, Bangladesh",
-    desc: 'Designed the Cash-Based Intervention IM System (CBIIMS), supervised the GIS unit, and coordinated communication-with-communities data across 29 camps and 1,100+ radio listening groups in the world\'s largest refugee response.',
+    desc: 'Coordinated a USD 4.3 million cash response, including targeting, beneficiary selection and monitoring, using cash for work to support livelihoods, tree planting and environmental restoration with refugee and host communities. Designed the Cash-Based Intervention IM System (CBIIMS), supervised the GIS unit, and coordinated communication-with-communities data across 29 camps and 1,100+ radio listening groups in the world\'s largest refugee response.',
     pillar: 'cash',
   },
   {
@@ -110,9 +110,9 @@ export default function AboutPage() {
     <div className="pt-24 pb-16">
       <JsonLd data={BREADCRUMB_JSON_LD} />
       {/* Meet Alex Nwoko, intro card paired with long-form narrative */}
-      <section className="max-w-6xl mx-auto px-6 mb-12 text-center">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Meet Alex Nwoko</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee leading-tight">
+      <section className="max-w-6xl mx-auto px-6 mb-12">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Meet Alex Nwoko</p>
+        <h1 className="font-serif text-[34px] leading-10 text-coffee lg:text-5xl lg:leading-[54px]">
           A decade of building the systems behind disaster risk &amp; humanitarian response
         </h1>
       </section>
@@ -183,7 +183,7 @@ export default function AboutPage() {
 
           {/* Right, long-form narrative */}
           <div className="md:col-span-7">
-            <div className="prose prose-lg max-w-none text-coffee-light/80 leading-relaxed space-y-6">
+            <div className="prose prose-lg max-w-3xl text-coffee-light/80 leading-relaxed space-y-6">
               <p>
                 There&rsquo;s a particular kind of urgency that drives you when you&rsquo;ve seen what happens when decisions are made without evidence. Early in my career, I watched communities suffer not because help wasn&rsquo;t available, but because the information to direct that help simply didn&rsquo;t exist, or existed in fragments scattered across spreadsheets that no one could piece together in time. I watched flood waters rise in displacement camps where no one had mapped the risk zones. I watched cash transfers reach the wrong households because targeting data lived in disconnected silos. I watched satellite imagery that could have predicted a drought sit unused while responders planned with outdated reports.
               </p>
@@ -200,13 +200,13 @@ export default function AboutPage() {
                 In Cox&rsquo;s Bazar, the world&rsquo;s largest refugee operation, I saw the same fragmentation in a different form. Cash-based interventions were growing rapidly, but the information systems behind them couldn&rsquo;t keep pace, beneficiary targeting was disconnected from payment processing, and post-distribution monitoring was an afterthought. I designed the Cash-Based Intervention Information Management System (CBIIMS) for IOM, a five-stage workflow from beneficiary profiling through payment automation, while supervising the GIS unit producing maps for 29 camps and coordinating communication-with-communities data across 1,100+ radio listening groups. It was here I understood that geospatial tools, cash transfer systems, and humanitarian reporting aren&rsquo;t separate disciplines, they&rsquo;re parts of one integrated challenge.
               </p>
               <p>
-                In Ethiopia, those threads deepened further. I developed the UNICEF Information Management Strategy, deployed geospatial tools mapping drought response coverage and community vulnerabilities across conflict-affected regions, and served as data consultant for the Ethiopia Cash Working Group, leading the first-ever inter-agency post-distribution monitoring meta-analysis, designing financial services provider assessments across Tigray, and building the operational dashboards that tracked $3.2M in CERF-funded cash allocations reaching 185,000 beneficiaries.
+                In Ethiopia, those threads deepened further. I developed the UNICEF Information Management Strategy, deployed geospatial tools mapping drought response coverage and community vulnerabilities across conflict-affected regions, and served as data consultant for the Ethiopia Cash Working Group, leading inter-agency post-distribution monitoring across multiple agencies and over 1,500 households, designing financial services provider assessments across Tigray, and building the operational dashboards that tracked $3.2M in CERF-funded cash allocations reaching 185,000 beneficiaries.
               </p>
               <p>
-                Afghanistan became the culmination of all four pillars. Leading a $9.7M USAID-funded program, I led and managed the development and deployment of ReportHub for multi-cluster humanitarian reporting across 200+ organizations, the Humanitarian Spatial Data Center (HSDC) for multi-hazard geospatial analysis integrating earthquake, flood, and drought data, while developing data, evidence generation, and information management strategies for UN agencies and interagency coordination groups, including climate early warning platforms, anticipatory action frameworks, and Cash &amp; Voucher Working Group analytics, all while navigating one of the world&rsquo;s most complex operating environments under Taliban governance.
+                Afghanistan brought all of this work together. Leading a $9.7M USAID-funded program, I led and managed the development and deployment of ReportHub for multi-cluster humanitarian reporting across 200+ organizations, the Humanitarian Spatial Data Center (HSDC) for multi-hazard geospatial analysis integrating earthquake, flood, and drought data, while developing data, evidence generation, and information management strategies for UN agencies and interagency coordination groups, including climate early warning platforms, anticipatory action frameworks, and Cash &amp; Voucher Working Group analytics, all while navigating one of the world&rsquo;s most complex operating environments under Taliban governance.
               </p>
               <p>
-                In Bonn, those threads converge on a single question. As Global Disaster Data Expert working on the DELTA Resilience platform in the data team in UNDRR&rsquo;s Bonn office, I bring the disaster-risk perspective to the system UNDRR is designing to receive the DesInventar records of 85 countries, from product definition and the national, regional and global instance model, through the Analysis page and the Geoportal. The methodology I developed linking hazardous events, disaster events and disaster records against the Hazard Information Profiles 2025, including cascade chains built with 79 hazard types, is the piece that makes that record readable as evidence. The second focus is enriching that losses and damages record to drive predictable climate action, early warning, emergency response, and long-term resilience and recovery: framing how DELTA is enriched with exposure, vulnerability, population and climate data, using only free and open sources, and keeping every external value outside official national totals.
+                In Bonn, those threads converge on a single question. As Global Disaster Data Expert working on the DELTA Resilience platform in the data team in UNDRR&rsquo;s Bonn office, I bring the disaster-risk perspective to the system UNDRR is designing to receive the DesInventar records of 85 countries, from product definition and the national, regional and global instance model, through the Analysis page and the Geoportal. The methodology I developed linking hazardous events, disaster events and disaster records using the Hazard Information Profiles 2025, including cascade chains built with 79 hazard types to improve early warning, is the piece that makes that record readable as evidence. The second focus is enriching that losses and damages record to drive predictable climate action, early warning, emergency response, and long-term resilience and recovery: framing how DELTA is enriched with exposure, vulnerability, population and climate data, using only free and open sources, and keeping every external value outside official national totals.
               </p>
               <p>
                 I&rsquo;m not done building. The humanitarian sector is at an inflection point where AI, geospatial intelligence, climate science, and real-time data can fundamentally change how we prepare for and respond to crises, if we build the right systems and put them in the right hands. That&rsquo;s what I do.
@@ -230,8 +230,8 @@ export default function AboutPage() {
       />
 
       {/* Career Timeline */}
-      <section className="max-w-4xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Career</p>
+      <section id="career" className="max-w-6xl mx-auto px-6 mb-20">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Career</p>
         <h2 className="font-serif text-3xl md:text-4xl text-coffee mb-12">The Timeline</h2>
 
         <div className="relative">
@@ -287,8 +287,8 @@ export default function AboutPage() {
 
       {/* Testimonials from supervisors */}
       <section className="mb-16">
-        <div className="max-w-4xl mx-auto px-6 mb-6">
-          <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">What Supervisors Say</p>
+        <div className="max-w-6xl mx-auto px-6 mb-6">
+          <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">What Supervisors Say</p>
         </div>
         <TestimonialRow
           testimonials={[
@@ -397,8 +397,8 @@ export default function AboutPage() {
 
       {/* ═══ THOUGHT LEADERSHIP, Full-width authority section ═══ */}
       <section className="bg-coffee text-white py-20 mb-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.3em] text-dusty-orange font-semibold mb-3">Thought Leadership</p>
+        <div className="max-w-6xl mx-auto px-6">
+          <p className="text-xs uppercase tracking-[0.3em] text-dusty-orange-dark font-semibold mb-3">Thought Leadership</p>
           <h2 className="font-serif text-3xl md:text-4xl text-white mb-3">Shaping the Practice of Humanitarian Data Systems</h2>
           <p className="text-beige-400 max-w-3xl mb-12 leading-relaxed">
             Beyond building systems, I contribute to the global discourse on how data, geospatial intelligence, and disaster risk science should be integrated into humanitarian decision-making, through academic presentations, university speaking engagements, and published analytical work used by UN agencies and humanitarian coordination bodies.
@@ -521,8 +521,8 @@ export default function AboutPage() {
       </section>
 
       {/* ═══ PUBLISHED WORK, Evidence of impact ═══ */}
-      <section className="max-w-5xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">Published Work</p>
+      <section className="max-w-6xl mx-auto px-6 mb-20">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Published Work</p>
         <h2 className="font-serif text-3xl md:text-4xl text-coffee mb-4">Reports, Dashboards &amp; Platforms</h2>
         <p className="text-coffee-muted max-w-3xl mb-8">
           Analytical products published through UN coordination platforms, used by humanitarian country teams and donor agencies for strategic planning and resource allocation.

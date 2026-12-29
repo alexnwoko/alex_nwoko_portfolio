@@ -32,21 +32,21 @@ export default function ContactPage() {
   return (
     <div className="pt-24 pb-16">
       {/* Header */}
-      <section className="max-w-4xl mx-auto px-6 mb-16">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange font-semibold mb-3">
+      <section className="max-w-6xl mx-auto px-6 mb-16">
+        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">
           Contact
         </p>
-        <h1 className="font-serif text-4xl md:text-5xl text-coffee mb-6 leading-tight">
+        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-6 lg:text-5xl lg:leading-[54px]">
           Let&rsquo;s Connect
         </h1>
-        <p className="text-lg text-coffee-light/80 max-w-2xl leading-relaxed">
+        <p className="text-lg text-coffee-light max-w-3xl leading-[30px]">
           Whether you need a disaster risk and humanitarian data systems architect, a GIS and remote sensing
           specialist, a climate risk and anticipatory action advisor, or a technical lead
           for cash transfer programming, I&rsquo;d love to hear from you.
         </p>
       </section>
 
-      <div className="max-w-4xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
         {/* Contact Form */}
         <div>
           <h2 className="font-serif text-2xl text-coffee mb-6">Send a Message</h2>
