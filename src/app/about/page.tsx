@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import DeltaAtUNDRR from '@/components/DeltaAtUNDRR'
 import JsonLd from '@/components/JsonLd'
-import LogoStrip, { CLUSTER_LOGOS, PARTNER_LOGOS } from '@/components/LogoStrip'
+import LogoStrip, { PARTNER_LOGOS } from '@/components/LogoStrip'
 import ServicesInfographic from '@/components/ServicesInfographic'
 import Testimonial, { TestimonialRow } from '@/components/Testimonial'
 
@@ -275,14 +275,6 @@ export default function AboutPage() {
         intro="The donors whose portfolios this work has sat under across the past decade."
         logos={PARTNER_LOGOS}
         backgroundClassName="bg-beige-100"
-      />
-
-      {/* Humanitarian Clusters logo strip */}
-      <LogoStrip
-        heading="Humanitarian Clusters"
-        intro="Inter-agency clusters and working groups supported with information management and analysis."
-        logos={CLUSTER_LOGOS}
-        backgroundClassName="bg-beige-200/60"
       />
 
       {/* Testimonials from supervisors */}

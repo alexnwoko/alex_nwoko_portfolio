@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import DeltaAtUNDRR from '@/components/DeltaAtUNDRR'
-import LogoStrip, { CLUSTER_LOGOS, PARTNER_LOGOS } from '@/components/LogoStrip'
+import LogoStrip, { PARTNER_LOGOS } from '@/components/LogoStrip'
 import ServicesInfographic from '@/components/ServicesInfographic'
 import Testimonial, { TestimonialRow } from '@/components/Testimonial'
 import WorkSamplesMarquee from '@/components/WorkSamplesMarquee'
@@ -249,14 +249,6 @@ export default function Home() {
         intro="The donors whose funding has underwritten country-level disaster risk reduction and humanitarian response across a decade of this work."
         logos={PARTNER_LOGOS}
         backgroundClassName="bg-beige-100"
-      />
-
-      {/* ═══ GLOBAL CLUSTERS logo strip — the inter-agency clusters I have supported ═══ */}
-      <LogoStrip
-        heading="Humanitarian Clusters"
-        intro="Information management and analysis support across the global cluster system and country-level Cash Working Groups."
-        logos={CLUSTER_LOGOS}
-        backgroundClassName="bg-beige-200/60"
       />
 
       {/* ═══ TESTIMONIAL, iMMAP HQ ═══ */}
