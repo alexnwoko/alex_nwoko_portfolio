@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 import JsonLd from '@/components/JsonLd'
+import { AgentFlow, CashMatch, HazardQuery, PdmGrid, ReportLayers } from '@/components/Schematics'
 
 export const metadata: Metadata = {
   title: { absolute: 'Innovations · AI Agents for Humanitarian Data — Alex Nwoko' },
@@ -18,329 +20,119 @@ const BREADCRUMB_JSON_LD = {
   ],
 }
 
-const innovations = [
+type Product = {
+  id: string; name: string; full?: string; stage: 0 | 1 | 2; stageText: string; colour: string; dark: string
+  line: string; problem: string; does: string[]; tech: string[]; targets?: string[]; drawing: ReactNode; link?: [string, string]
+}
+
+const STAGES = ['Concept', 'Prototype', 'In use']
+
+const PRODUCTS: Product[] = [
   {
-    id: 'aisa',
-    title: 'AISA, Agentic Intersectoral Situational Analysis',
-    status: 'Architecture & Prototyping',
-    statusColor: '#009EDB',
-    tagline:
-      'AI-powered humanitarian intelligence that operationalises intersectoral analysis across 14 UN agencies and 22 sectors.',
-    problem:
-      'The humanitarian system processes over 100,000 field reports annually, yet only 5–10% receive structured analysis due to manual bottlenecks. Each agency operates siloed analytical workflows with no platform performing intersectoral analysis at the speed and scale required.',
-    vision:
-      'An AI-powered platform using agentic workflows (15+ specialised agents) combined with ML, NLP, and large language models to automate the collection, harmonisation, analysis, and communication of humanitarian data, transforming months of manual analysis into hours.',
-    pillars: [
-      'Multi-Agent AI Architecture, 15+ specialised agents orchestrated by LangGraph for document ingestion, classification, analysis, and report generation',
-      'Dual-Filter UX, Simultaneous agency-lens (14 UN agencies) and cluster-lens (22 sectors) enabling 308 view combinations',
-      'Analytical Confidence Engine, Cross-cutting quality scoring with confidence-weighted consensus metrics and information gap detection',
-      'Automated Document Generation, SitReps, country profiles, and briefing notes auto-generated in <15 minutes',
-    ],
-    tech: [
-      'LangGraph + Claude API',
-      'Python FastAPI',
-      'React + TypeScript',
-      'PostgreSQL + Qdrant + Neo4j',
-      'spaCy + Hugging Face',
-      'Mapbox GL JS',
-    ],
-    metrics: [
-      '90% reduction in qualitative analysis time',
-      '>85% thematic classification accuracy',
-      '5-page SitRep draft in <15 minutes',
-      '308 agency×sector view combinations',
-    ],
-    pillarColor: '#009EDB',
+    id: 'pdm-framework', name: 'PDM Meta-Analysis Framework', stage: 2, stageText: 'In use, adopted by the Ethiopia Cash Working Group', colour: '#2D8B4E', dark: '#1F5C35',
+    line: 'One shared way for cash partners to measure results together.',
+    problem: 'Each partner runs its own post-distribution monitoring, with its own questions and sampling. The results cannot be added up.',
+    does: ['Reads every partner survey against the same analysis areas', 'Checks transfer amounts against the cost of basic needs', 'Shows who was missed, and why', 'Used on surveys of over 1,500 households'],
+    tech: ['Python', 'KoboToolbox', 'Power BI', 'statsmodels'], drawing: <PdmGrid />, link: ['/blog/measuring-joint-response-for-cash-transfer', 'Read how the method works'],
   },
   {
-    id: 'climate-anticipation',
-    title: 'Climate Anticipation Centre',
-    status: 'Concept & Architecture',
-    statusColor: '#C4703F',
-    tagline:
-      'GeoAI-powered multi-hazard monitoring and anticipatory analytics, from passive spatial data to active climate intelligence.',
-    problem:
-      'Climate disasters caused $4.3 trillion in losses (1970–2021), yet only 55% of WMO member states have functioning Multi-Hazard Early Warning Systems. Existing platforms are passive data repositories locked behind a technical gate.',
-    vision:
-      'A next-generation GeoAI platform fusing autonomous GIS agents, AI-powered weather models, and multi-hazard analytics to autonomously monitor hazards, generate risk analytics, and communicate warnings in natural language.',
-    pillars: [
-      'Autonomous GIS Agents, Specialised agents (Hazard Monitoring, Exposure Analysis, Climate Forecast, Risk Communication) using LLMs as reasoning cores',
-      'GeoAI Multi-Hazard Engine, AI weather foundation models (GraphCast, FourCastNet) for rapid 10-day forecasts in seconds',
-      'Anticipatory Action Packs, Auto-generated, hazard-specific response packages with action checklists, communication templates, and resource calculators',
-      'Natural Language Risk Querying: "Show me all districts at high flood risk in the next 72 hours"',
-    ],
-    tech: [
-      'LangGraph + Claude API',
-      'GeoServer + PostGIS',
-      'GraphCast + FourCastNet',
-      'React/Next.js + Mapbox GL JS',
-      'TensorFlow + PyTorch',
-      'Apache Kafka',
-    ],
-    metrics: [
-      '8+ hazard types monitored',
-      '≥24-hour early warning lead time',
-      'AA-Packs generated in <15 minutes',
-      '>80% adoption by non-GIS staff',
-    ],
-    pillarColor: '#C4703F',
+    id: 'aisa', name: 'AISA', full: 'Agentic Intersectoral Situational Analysis', stage: 1, stageText: 'Architecture and prototyping', colour: '#009EDB', dark: '#0B4F6C',
+    line: 'A team of AI agents that turns field reports into a draft situation analysis.',
+    problem: 'Field reports arrive faster than people can read them, and each agency analyses its own. Few teams see the whole picture in time.',
+    does: ['Reads and sorts field reports by sector, place and need', 'Lets a user switch between an agency view and a sector view', 'Scores how confident it is and points out missing information', 'Drafts situation reports, country profiles and briefing notes'],
+    tech: ['LangGraph', 'Claude API', 'FastAPI', 'React', 'PostgreSQL', 'Qdrant', 'Neo4j'], targets: ['A five-page draft report in under 15 minutes', 'Over 85% accuracy when sorting reports by theme'],
+    drawing: <AgentFlow inputs={['Field reports', 'Assessments', 'Partner data']} agents={[['Reader', 'Pulls out facts and sources'], ['Sorter', 'Tags sector, place and need'], ['Analyst', 'Compares and finds gaps'], ['Checker', 'Tests claims against sources']]} output="Situation report, ready to share" label="Each agent has one job. Nothing is published without a person." />,
+    link: ['/blog/future-of-humanitarian-im-is-agentic', 'Read why I think this work is becoming agentic'],
   },
   {
-    id: 'reportcentre',
-    title: 'ReportCentre',
-    status: 'Concept & Design',
-    statusColor: '#7B4B94',
-    tagline:
-      'Next-generation humanitarian reporting platform, evolving from data collection to evidence-based decision intelligence.',
-    problem:
-      'Despite the success of platforms like ReportHub, significant gaps remain in how humanitarian data is collected, analysed, and communicated. Current systems operate in silos, lack advanced analytical capabilities, and struggle to translate raw 5W data into actionable strategic intelligence.',
-    vision:
-      'An evolution of humanitarian reporting platforms that enhances how data is collected, analysed, and communicated, integrating modern data engineering, AI-powered analytics, and intuitive communication layers.',
-    pillars: [
-      'Enhanced Data Collection, No-code relational database builder, offline-first data entry, multi-modal data ingestion',
-      'Advanced Analytics Engine, AI-powered pattern detection, predictive modelling, automated gap-overlap analysis',
-      'Intelligent Communication Layer, Automated insight generation, drag-and-drop report designer, role-based dashboards',
-      'Interoperability, Power BI, Python, R, ArcGIS integration pipelines with IATI and HDX compatibility',
-    ],
-    tech: [
-      'React / Next.js',
-      'Node.js / FastAPI',
-      'PostgreSQL + PostGIS + TimescaleDB',
-      'Python (pandas, scikit-learn)',
-      'Power BI Embedded',
-      'Docker + Cloud-native',
-    ],
-    metrics: [
-      'Built on ReportHub lessons (120+ partners)',
-      'Real-time data updates',
-      'AI-powered pattern detection',
-      'Cross-platform interoperability',
-    ],
-    pillarColor: '#7B4B94',
+    id: 'climate-anticipation', name: 'Climate Anticipation Centre', stage: 0, stageText: 'Concept and architecture', colour: '#C4703F', dark: '#7A3A17',
+    line: 'Ask a question about hazard risk in plain words and get a map and an action list.',
+    problem: 'Most hazard platforms hold good data, but you need GIS skills to use them. The people who must act early often cannot.',
+    does: ['Watches several hazards and compares them with who and what is exposed', 'Uses AI weather models for fast 10-day forecasts', 'Answers questions typed in everyday language', 'Prepares action checklists and message templates for each hazard'],
+    tech: ['LangGraph', 'Claude API', 'PostGIS', 'GeoServer', 'GraphCast', 'Mapbox'], targets: ['At least 24 hours of warning', 'Action packs ready in under 15 minutes'], drawing: <HazardQuery />, link: ['/blog/geoai-for-humanitarians', 'Read my introduction to GeoAI'],
   },
   {
-    id: 'reliefcash',
-    title: 'ReliefCash',
-    status: 'Concept & Design',
-    statusColor: '#8B3A2F',
-    tagline:
-      'Intelligent cash transfer coordination, joint targeting, automated deduplication, and collective impact analytics.',
-    problem:
-      'Multiple agencies deliver cash assistance to overlapping populations without real-time visibility into each other\'s activities, leading to duplication, coverage gaps, inconsistent transfer values, and inability to demonstrate collective impact.',
-    vision:
-      'An intelligent cash transfer coordination system enabling humanitarian partners to work together through a joint targeting platform with automated deduplication, shared beneficiary registries, and evidence-based transfer value harmonisation.',
-    pillars: [
-      'Joint Targeting System, Shared beneficiary registry with privacy-preserving deduplication and vulnerability-based prioritisation',
-      'Intelligent Cash Coordination, Real-time multi-agency dashboard, automated MEB calculation, FSP capacity mapping',
-      'Accountability, Biometric verification, automated anomaly detection, end-to-end audit trail',
-      'Impact Analytics, Collective outcome measurement, PDM aggregation, cost-efficiency analysis, donor reporting automation',
-    ],
-    tech: [
-      'PostgreSQL + privacy-preserving hashing',
-      'Python (scikit-learn, pandas)',
-      'React + Mapbox',
-      'Power BI Embedded',
-      'React Native (mobile)',
-      'FastAPI + OAuth2',
-    ],
-    metrics: [
-      'Built on CBIIMS foundation',
-      'Privacy-preserving deduplication',
-      'Real-time coordination dashboard',
-      'Automated donor reporting',
-    ],
-    pillarColor: '#8B3A2F',
+    id: 'reportcentre', name: 'ReportCentre', stage: 0, stageText: 'Concept and design', colour: '#7B4B94', dark: '#4C2C5E',
+    line: 'The reporting platform I would build after ReportHub.',
+    problem: 'ReportHub gave 220+ partners in Afghanistan one place to report. The next step is helping them use what they report.',
+    does: ['Forms that teams can build without code and fill in offline', 'Finds gaps and overlaps between partners', 'Writes a first draft of the main messages', 'Connects to Power BI, ArcGIS, Python, IATI and HDX'],
+    tech: ['Next.js', 'FastAPI', 'PostgreSQL', 'PostGIS', 'Power BI'], drawing: <ReportLayers />, link: ['/blog/why-i-build-systems-not-dashboards', 'Read why I build systems, not dashboards'],
   },
   {
-    id: 'pdm-framework',
-    title: 'PDM Meta-Analysis Framework',
-    status: 'Completed & Adopted',
-    statusColor: '#2D8B4E',
-    tagline:
-      'An inter-agency PDM analysis methodology, a 9-pillar framework unifying fragmented cash impact data.',
-    problem:
-      'Cash Working Groups worldwide lack a standardised, reproducible method to measure collective impact across partners. Each partner uses different instruments, sampling approaches, and reporting formats.',
-    vision:
-      'A replicable 9-pillar analytical methodology that transforms fragmented partner PDM data into unified inter-agency evidence, enabling cross-partner comparison, trend analysis, and aggregate impact measurement.',
-    pillars: [
-      'Sample Profile & Demographics, Representation and geographic coverage analysis',
-      'Transfer Adequacy, Purchasing power against MEB benchmarks',
-      'Experienced Outcomes, Satisfaction rates, food security, coping strategies',
-      'Exclusion Signals, Protection risks, access barriers, coverage gaps',
-    ],
-    tech: [
-      'Python (pandas, numpy, scipy)',
-      'KoboCollect (152-question tool)',
-      'Power BI (50+ DAX measures)',
-      'statsmodels',
-      'GitHub (open-source pipeline)',
-    ],
-    metrics: [
-      'Over 1,500 households surveyed',
-      'Multiple agencies, one method',
-      'Adopted by Ethiopia CWG',
-      'Open-source replicable pipeline',
-    ],
-    pillarColor: '#2D8B4E',
+    id: 'reliefcash', name: 'ReliefCash', stage: 0, stageText: 'Concept and design', colour: '#8B3A2F', dark: '#5E241C',
+    line: 'Joint targeting for cash programmes, so one household is not counted twice.',
+    problem: 'Several agencies give cash in the same places without seeing each other\u2019s lists. Some families are listed twice and others are missed.',
+    does: ['Matches lists without sharing personal details', 'Shows all agencies\u2019 cash plans in one live view', 'Works out a fair transfer amount from local prices', 'Keeps a full record of every decision'],
+    tech: ['PostgreSQL', 'Privacy-preserving hashing', 'Python', 'React Native', 'Power BI'], drawing: <CashMatch />,
   },
 ]
 
+function Track({ stage, light }: { stage: number; light?: boolean }) {
+  return (
+    <span className="flex items-center gap-1.5" role="img" aria-label={`Stage: ${STAGES[stage]}`}>
+      {STAGES.map((s, i) => <span key={s} className={`h-1.5 flex-1 rounded-full ${i <= stage ? (light ? 'bg-[#F2B98C]' : 'bg-dusty-orange') : light ? 'bg-white/25' : 'bg-beige-300'}`} />)}
+    </span>
+  )
+}
+
 export default function InnovationsPage() {
   return (
-    <div className="pt-24 pb-16">
+    <div>
       <JsonLd data={BREADCRUMB_JSON_LD} />
-      {/* Header */}
-      <section className="max-w-6xl mx-auto px-6 mb-16">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">
-          Innovation
-        </p>
-        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-6 lg:text-5xl lg:leading-[54px]">
-          Building the Future of Humanitarian Intelligence
-        </h1>
-        <p className="text-lg text-coffee-light max-w-3xl leading-[30px]">
-          Systems and platforms I am actively designing to advance how humanitarian
-          organisations collect, analyse, and act on data. Each project builds on a decade
-          of operational experience to solve problems I&rsquo;ve encountered firsthand.
-        </p>
-        <p className="text-lg text-coffee-light max-w-3xl leading-[30px] mt-4">
-          The next horizon is coordinated AI integration into DELTA Resilience at UNDRR: AI agents, chatbots, GeoAI and retrieval-augmented generation for disaster event reporting, built and reviewed across work lanes under one protocol in which every critical design choice starts with research and every document passes an expert panel review.
-        </p>
-      </section>
-
-      {/* Innovation Cards */}
-      <section className="max-w-6xl mx-auto px-6">
-        <div className="space-y-16">
-          {innovations.map((project) => (
-            <article
-              key={project.id}
-              id={project.id}
-              className="bg-white rounded-2xl border border-beige-300 overflow-hidden"
-            >
-              {/* Color bar */}
-              <div className="h-1.5" style={{ backgroundColor: project.pillarColor }} />
-
-              <div className="p-8 md:p-10">
-                {/* Header */}
-                <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
-                  <div>
-                    <h2 className="font-serif text-2xl md:text-3xl text-coffee">
-                      {project.title}
-                    </h2>
-                  </div>
-                  <span
-                    className="text-[11px] uppercase tracking-widest font-semibold px-3 py-1 rounded-full"
-                    style={{
-                      color: project.statusColor,
-                      backgroundColor: project.statusColor + '15',
-                    }}
-                  >
-                    {project.status}
-                  </span>
-                </div>
-
-                <p className="text-dusty-orange font-medium mb-6 font-reading italic">
-                  {project.tagline}
-                </p>
-
-                {/* Problem & Vision */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                  <div>
-                    <h4 className="text-xs uppercase tracking-wider text-coffee-muted font-semibold mb-2">
-                      The Problem
-                    </h4>
-                    <p className="text-sm text-coffee-light leading-relaxed">
-                      {project.problem}
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="text-xs uppercase tracking-wider text-coffee-muted font-semibold mb-2">
-                      The Vision
-                    </h4>
-                    <p className="text-sm text-coffee-light leading-relaxed">
-                      {project.vision}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Innovation Pillars */}
-                <div className="mb-8">
-                  <h4 className="text-xs uppercase tracking-wider text-coffee-muted font-semibold mb-4">
-                    Core Innovations
-                  </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {project.pillars.map((pillar, i) => (
-                      <div
-                        key={i}
-                        className="bg-beige-100 rounded-xl p-4 border border-beige-200"
-                      >
-                        <p className="text-sm text-coffee-light leading-relaxed">
-                          <span
-                            className="font-semibold"
-                            style={{ color: project.pillarColor }}
-                          >
-                            {pillar.split(': ')[0]}
-                          </span>
-                          {pillar.includes(': ') && (
-                            <span>, {pillar.split(': ').slice(1).join(': ')}</span>
-                          )}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Tech & Metrics */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="text-xs uppercase tracking-wider text-coffee-muted font-semibold mb-3">
-                      Technology Stack
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="text-xs px-3 py-1.5 rounded-full border text-coffee-muted"
-                          style={{ borderColor: project.pillarColor + '40' }}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="text-xs uppercase tracking-wider text-coffee-muted font-semibold mb-3">
-                      Target Metrics
-                    </h4>
-                    <ul className="space-y-1.5">
-                      {project.metrics.map((m) => (
-                        <li
-                          key={m}
-                          className="text-sm text-coffee-light flex items-start gap-2"
-                        >
-                          <span style={{ color: project.pillarColor }}>&#9656;</span>
-                          {m}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+      <section className="bg-gradient-to-br from-[#1F140A] via-[#3D2B1F] to-[#5C3317] pb-14 pt-28 text-white lg:pb-20 lg:pt-36">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <h1 className="font-serif text-[40px] leading-[44px] !text-white lg:text-[64px] lg:leading-[66px]">New tools for problems I met in the field</h1>
+            <p className="mt-6 max-w-xl text-lg leading-[30px] text-white/85">Five tools I have designed from a decade of humanitarian data work. One is in use, one is a prototype, and three are still ideas on paper. AI does the reading and sorting. People make the decisions.</p>
+          </div>
+          <nav aria-label="Tools by stage" className="lg:col-span-5 lg:pt-3">
+            <div className="mb-3 grid grid-cols-3 gap-1.5 text-[13px] text-white/75" aria-hidden="true">{STAGES.map((s) => <span key={s}>{s}</span>)}</div>
+            <ul>
+              {PRODUCTS.map((p) => (
+                <li key={p.id}>
+                  <a href={`#${p.id}`} className="group block border-t border-white/20 py-3.5">
+                    <Track stage={p.stage} light />
+                    <span className="mt-2.5 block font-serif text-xl leading-6 group-hover:underline group-hover:underline-offset-4">{p.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="text-center mt-20">
-        <p className="text-coffee-muted mb-6">
-          Interested in collaborating on any of these initiatives?
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center justify-center px-8 py-3.5 bg-gradient-to-r from-dusty-orange to-darkred text-white rounded-lg font-medium text-sm hover:-translate-y-0.5 hover:shadow-lg transition-all"
-        >
-          Let&rsquo;s Talk
-        </Link>
+      {PRODUCTS.map((p, i) => (
+        <article key={p.id} id={p.id} className={`scroll-mt-16 lg:grid lg:min-h-[640px] lg:grid-cols-2 ${i % 2 ? 'bg-beige-200/70' : 'bg-beige-50'}`}>
+          <div className={`flex items-center px-6 py-10 lg:px-14 lg:py-16 ${i % 2 ? 'lg:order-2' : ''}`} style={{ background: p.dark }}>
+            <div className="mx-auto w-full max-w-md">{p.drawing}</div>
+          </div>
+          <div className="flex items-center px-6 py-10 lg:px-14 lg:py-16">
+            <div className={`w-full max-w-[520px] ${i % 2 ? 'lg:ml-auto' : ''}`}>
+              <div className="max-w-[200px]"><Track stage={p.stage} /></div>
+              <p className="mt-2.5 text-sm font-semibold text-dusty-orange-dark">{p.stageText}</p>
+              <h2 className="mt-3 font-serif text-[32px] leading-9 text-coffee lg:text-[42px] lg:leading-[46px]">{p.name}</h2>
+              {p.full && <p className="mt-1 text-coffee-light">{p.full}</p>}
+              <p className="mt-4 text-xl leading-[30px] text-coffee">{p.line}</p>
+              <p className="mt-4 leading-[26px] text-coffee-light">{p.problem}</p>
+              <ul className="mt-5 space-y-2">
+                {p.does.map((d) => <li key={d} className="border-l-2 pl-4 leading-[26px] text-coffee-light" style={{ borderColor: p.colour }}>{d}</li>)}
+              </ul>
+              <details className="mt-6 border-t border-beige-400 pt-1">
+                <summary className="cursor-pointer py-3 font-semibold text-coffee">{['How it would be built', 'How it is being built', 'What it is built with'][p.stage]}</summary>
+                <p className="pb-2 leading-[26px] text-coffee-light">{p.tech.join(', ')}</p>
+                {p.targets && <p className="pb-2 leading-[26px] text-coffee-light"><span className="font-semibold text-coffee">Targets, not results yet:</span> {p.targets.join('. ')}.</p>}
+              </details>
+              {p.link && <Link href={p.link[0]} className="mt-4 inline-block font-semibold text-dusty-orange-dark underline underline-offset-4">{p.link[1]}</Link>}
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <section className="bg-coffee py-16 text-white lg:py-20">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 lg:flex-row lg:items-center">
+          <h2 className="max-w-2xl font-serif text-3xl !text-white lg:text-[40px] lg:leading-[46px]">Want to test one of these with your team?</h2>
+          <Link href="/contact" className="inline-flex h-12 items-center rounded-lg bg-gradient-to-r from-dusty-orange-dark to-darkred px-7 font-semibold text-white">Contact me</Link>
+        </div>
       </section>
     </div>
   )

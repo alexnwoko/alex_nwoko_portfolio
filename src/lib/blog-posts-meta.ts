@@ -260,7 +260,7 @@ export const POSTS_META: BlogPostMeta[] = [
     pillarColor: '#8B3A2F',
     readTime: '11 min',
     excerpt:
-      "Five organisations running cash transfer programmes in the same country produce five sets of post-distribution monitoring data using five different tools. The simple question, \"is our collective cash response working?\", becomes structurally unanswerable. Inter-agency PDM meta-analysis is how you answer it.",
+      "Agencies running cash transfer programmes in the same country each produce their own set of post-distribution monitoring data using different tools. The simple question, \"is our collective cash response working?\", becomes structurally unanswerable. Inter-agency PDM meta-analysis is how you answer it.",
     published: true,
   },
   {

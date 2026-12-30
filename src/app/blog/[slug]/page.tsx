@@ -2080,7 +2080,7 @@ Every dollar of climate finance that arrives after the disaster is a dollar that
     readTime: '11 min',
     date: 'April 2026',
     excerpt:
-      'Five organisations running cash transfer programmes in the same country produce five sets of post-distribution monitoring data using five different tools. The simple question: "is our collective cash response working?", becomes structurally unanswerable. Inter-agency PDM meta-analysis is how you answer it.',
+      'Agencies running cash transfer programmes in the same country each produce their own set of post-distribution monitoring data using different tools. The simple question: "is our collective cash response working?", becomes structurally unanswerable. Inter-agency PDM meta-analysis is how you answer it.',
     sections: [
       {
         content: `In Ethiopia, the Cash Working Group coordinated an impressive multi-purpose cash response that, in 2022 and 2023, reached tens of thousands of beneficiaries across multiple regions through a dozen-plus implementing partners. But here is the challenge, each cash working group partner had ran their own post-distribution monitoring. Each one used a slightly different questionnaire, a slightly different sampling strategy, a slightly different definition of "satisfaction" or "adequacy" or "market access."

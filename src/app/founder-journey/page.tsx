@@ -9,258 +9,92 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://alexnwoko.com/founder-journey' },
 }
 
+const LESSONS: { lesson: string; field: string; product: string; where: string }[] = [
+  { lesson: 'Trust is infrastructure', field: 'We built verification, community feedback and accountability into response systems, because trust decided whether people would take part.', product: 'Seller checks in Makket and escrow-protected payments in Vendoh, from day one.', where: 'Vendoh and Makket' },
+  { lesson: 'Voice before text', field: 'Humanitarian operations in Nigeria taught me that voice is how most people prefer to communicate.', product: 'You speak to Vendoh, in Nigerian English or Pidgin. Voice is the main way in, not an extra.', where: 'Vendoh' },
+  { lesson: 'Density before breadth', field: 'You do not cover a whole country on day one. You prove the model in one area, measure it, then grow.', product: 'Start in Lagos, get it right, then move to Abuja and Port Harcourt.', where: 'Vendoh and Makket' },
+  { lesson: 'Design for the constraint', field: 'Our systems had to work on 2G networks, basic phones and unreliable power.', product: 'Works offline first, uses little data, and keeps every screen simple.', where: 'Vendoh and Makket' },
+]
+
 export default function FounderJourneyPage() {
   return (
-    <div className="pt-24 pb-16">
-      {/* ═══ HERO ═══ */}
-      <section className="max-w-6xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Founder Journey</p>
-        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-8 lg:text-5xl lg:leading-[54px]">
-          From Crisis Data to African Commerce
-        </h1>
-        <div className="prose prose-lg max-w-3xl text-coffee-light/80 leading-relaxed space-y-6">
-          <p>
-            A decade of building humanitarian data systems across six countries taught me something I couldn't have learned in Silicon Valley. I watched teams use geospatial intelligence to predict crises, trust infrastructure to move cash through markets that didn't exist on formal networks, and real-time data systems coordinate responses across 200+ organizations in the world's most fragmented operating environments.
-          </p>
-          <p>
-            And then I noticed something: the problems we solved in crisis response, fragmented information, broken trust, invisible supply chains, are the exact same problems that define Africa's massive informal economies. That pattern shift sparked a new chapter. I started asking different questions: <em>What if we applied humanitarian systems architecture to African commerce?</em> What if founders who understood the constraints of operating in these environments built the infrastructure layer?
-          </p>
-          <p>
-            That insight became Vendoh and MAKKET, two ventures built on the principle that Africa's informal economies don't need to be disrupted. They need to be digitized by people who understand them.
-          </p>
-        </div>
-      </section>
-
-      {/* ═══ THE THESIS ═══ */}
-      <section className="max-w-6xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">The Thesis</p>
-        <h2 className="font-serif text-3xl md:text-4xl text-coffee mb-12">Why Africa's Informal Economies Need Tech-Native Founders</h2>
-
-        <div className="prose prose-lg max-w-3xl text-coffee-light/80 leading-relaxed space-y-8">
-          <p>
-            Africa's informal commerce is a $2.3 trillion economy operating almost entirely offline. Street traders, market vendors, service professionals, and micro-entrepreneurs move more capital through person-to-person transactions than most formal financial institutions touch. Yet this entire ecosystem remains invisible to formal data systems, inaccessible to digital platforms, and unprotected by the infrastructure that digitized commerce in other regions.
-          </p>
-          <p>
-            The irony: the skills that humanitarian data architects use, geospatial intelligence, trust infrastructure, real-time data systems, data privacy, data interoperability, and designing for low-connectivity and low-literacy populations, are exactly what's needed to unlock this market. I built those systems for environments where infrastructure is unreliable, trust is earned not assumed, data is fragmented, and users are offline-first. Those same design principles apply directly to African informal markets.
-          </p>
-          <p>
-            But here's the deeper truth: the problem isn't that technology doesn't exist. The problem is that most tech solutions are designed by people who've never been inside an African market. They import Western marketplace models wholesale, models that assume formal addresses, stable internet, digital payment accounts, and standardized pricing. None of that exists in the contexts where 90% of African economic activity happens. When solutions fail in these markets, it's not because Africans don't want to digitize. It's because the products were built for different constraints.
-          </p>
-          <p>
-            A founder with a decade of field experience, someone who's built systems for environments where infrastructure is a variable you have to design around, not a given you can assume, has an unfair advantage. Not because we're smarter. But because we've learned something that theory alone can't teach: how to build for the world as it actually is, not as we wish it were.
-          </p>
-        </div>
-      </section>
-
-      {/* ═══ THE VENTURES ═══ */}
-      <section className="max-w-6xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">The Ventures</p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* VENDOH CARD */}
-          <div className="bg-white rounded-2xl border border-beige-300 p-8 flex flex-col h-full" style={{ borderTopWidth: '4px', borderTopColor: '#7B4B94' }}>
-            <div className="mb-6">
-              <a href="https://www.vendoh.io/" target="_blank" rel="noopener noreferrer">
-                <Image src="/logos/vendoh-logo.png" alt="Vendoh" width={140} height={52} className="object-contain" />
-              </a>
-            </div>
-            <h3 className="font-serif text-2xl text-coffee mb-1"><a href="https://www.vendoh.io/" target="_blank" rel="noopener noreferrer" className="hover:text-dusty-orange transition-colors">Vendoh</a></h3>
-            <p className="text-sm text-dusty-orange font-medium mb-6">Voice-First Service Marketplace</p>
-            <p className="text-base text-coffee-light/90 leading-relaxed mb-6">
-              Africa's first voice-first, AI-native service marketplace. Starting with Nigeria's $2.3B urban service economy where less than 5% of transactions happen on formal platforms. Voice-enabled discovery in Nigerian English and Pidgin, intelligent proximity matching, dual-role flexibility (anyone can be both client and vendor), and escrow-protected payments.
-            </p>
-
-            {/* Stats Grid */}
-            <div className="grid grid-cols-2 gap-4 mb-8 py-6 border-y border-beige-300">
-              <div>
-                <div className="font-serif text-lg text-dusty-orange mb-1">$2.3B</div>
-                <div className="text-xs text-coffee-muted uppercase tracking-wider">Market Opportunity</div>
-              </div>
-              <div>
-                <div className="font-serif text-lg text-dusty-orange mb-1">150+</div>
-                <div className="text-xs text-coffee-muted uppercase tracking-wider">Pre-Launch Vendors</div>
-              </div>
-              <div>
-                <div className="font-serif text-lg text-dusty-orange mb-1">&lt;5%</div>
-                <div className="text-xs text-coffee-muted uppercase tracking-wider">Digital Penetration</div>
-              </div>
-              <div>
-                <div className="font-serif text-lg text-dusty-orange mb-1">78%</div>
-                <div className="text-xs text-coffee-muted uppercase tracking-wider">Using Voice Messages</div>
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <span className="inline-block px-3 py-1.5 rounded-full bg-orange-50 text-dusty-orange text-xs font-semibold uppercase tracking-wider">
-                Active Build, Launching Q2 2026
-              </span>
-            </div>
-
-            <div className="mt-auto">
-              <p className="text-xs text-coffee-muted mb-3 font-semibold uppercase tracking-wider">Stack</p>
-              <p className="text-sm text-coffee-light">React Native + Expo, Supabase, Voice AI (Whisper + GPT-4o), Paystack</p>
-            </div>
+    <div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#1F140A] via-[#3D2B1F] to-[#5C3317] text-white">
+        <div className="mx-auto grid max-w-6xl items-end gap-8 px-6 pt-28 lg:grid-cols-12 lg:gap-12 lg:pt-32">
+          <div className="pb-4 lg:col-span-7 lg:pb-20">
+            <h1 className="font-serif text-[42px] leading-[46px] !text-white lg:text-[72px] lg:leading-[74px]">From crisis data to African commerce</h1>
+            <p className="mt-6 max-w-xl text-lg leading-[30px] text-white/85">Fragmented information, broken trust and invisible supply chains. I spent a decade solving those problems in humanitarian response. Then I saw the same problems in Africa&rsquo;s informal markets.</p>
+            <p className="mt-4 max-w-xl text-lg leading-[30px] text-white/85">That became Vendoh and Makket.</p>
           </div>
-
-          {/* MAKKET CARD */}
-          <div className="bg-white rounded-2xl border border-beige-300 p-8 flex flex-col h-full" style={{ borderTopWidth: '4px', borderTopColor: '#2A9D8F' }}>
-            <div className="mb-6">
-              <a href="https://www.makket.io/" target="_blank" rel="noopener noreferrer">
-                <Image src="/logos/makket-logo.png" alt="MAKKET" width={240} height={41} className="object-contain" />
-              </a>
-            </div>
-            <h3 className="font-serif text-2xl text-coffee mb-1"><a href="https://www.makket.io/" target="_blank" rel="noopener noreferrer" className="hover:text-dusty-orange transition-colors">MAKKET</a></h3>
-            <p className="text-sm text-dusty-orange font-medium mb-6">Digitising Nigeria's Physical Markets</p>
-            <p className="text-base text-coffee-light/90 leading-relaxed mb-6">
-              A mobile-first market-enablement platform connecting buyers with traders across Nigeria's 600+ physical markets. Unlike e-commerce platforms that try to replace markets, MAKKET digitizes discovery, trust, and trade for existing traders, making the invisible geography of African commerce visible and accessible.
-            </p>
-
-            {/* Stats Grid */}
-            <div className="grid grid-cols-2 gap-4 mb-8 py-6 border-y border-beige-300">
-              <div>
-                <div className="font-serif text-lg text-dusty-orange mb-1">$200B+</div>
-                <div className="text-xs text-coffee-muted uppercase tracking-wider">TAM</div>
-              </div>
-              <div>
-                <div className="font-serif text-lg text-dusty-orange mb-1">600+</div>
-                <div className="text-xs text-coffee-muted uppercase tracking-wider">Markets Mapped</div>
-              </div>
-              <div>
-                <div className="font-serif text-lg text-dusty-orange mb-1">500</div>
-                <div className="text-xs text-coffee-muted uppercase tracking-wider">Pioneer Sellers</div>
-              </div>
-              <div>
-                <div className="font-serif text-lg text-dusty-orange mb-1">3</div>
-                <div className="text-xs text-coffee-muted uppercase tracking-wider">Launch Cities</div>
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <span className="inline-block px-3 py-1.5 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold uppercase tracking-wider">
-                Pre-MVP, Active Development
-              </span>
-            </div>
-
-            <div className="mt-auto">
-              <p className="text-xs text-coffee-muted mb-3 font-semibold uppercase tracking-wider">Stack</p>
-              <p className="text-sm text-coffee-light">React Native + Expo, Supabase, Mapbox, Voice AI (Phase 2)</p>
-            </div>
+          <div className="lg:col-span-5">
+            <Image src="/images/alex-nwoko-casual.jpg" alt="Alex Nwoko" width={900} height={1100} priority sizes="(max-width: 1024px) 100vw, 440px" className="mx-auto h-[380px] w-full rounded-t-2xl object-cover object-top lg:h-[560px]" />
           </div>
         </div>
       </section>
 
-      {/* ═══ HUMANITARIAN INSIGHTS ═══ */}
-      <section className="max-w-6xl mx-auto px-6 mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">Field Lessons</p>
-        <h2 className="font-serif text-3xl md:text-4xl text-coffee mb-12">What Humanitarian Tech Taught Me About Building for Africa</h2>
+      <section className="bg-beige-50 py-16 lg:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="max-w-3xl font-serif text-[34px] leading-[39px] text-coffee lg:text-[48px] lg:leading-[53px]">What the field taught me, and what it became</h2>
+          <div className="mt-10 hidden grid-cols-[1fr_72px_1fr] text-sm font-semibold text-dusty-orange-dark lg:grid"><p>In humanitarian response</p><span /><p>In the products</p></div>
+          <ol className="mt-6 space-y-5 lg:mt-3">
+            {LESSONS.map((l) => (
+              <li key={l.lesson} className="grid items-stretch lg:grid-cols-[1fr_72px_1fr]">
+                <div className="rounded-xl border border-beige-400 bg-white p-6 lg:p-8">
+                  <h3 className="font-serif text-2xl leading-[30px] text-coffee lg:text-[28px] lg:leading-[34px]">{l.lesson}</h3>
+                  <p className="mt-2 leading-[26px] text-coffee-light">{l.field}</p>
+                </div>
+                <svg viewBox="0 0 72 24" className="mx-auto my-1 h-6 w-[72px] rotate-90 self-center text-dusty-orange lg:my-0 lg:rotate-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 12h56" className="flow-line" /><path d="M56 5l8 7-8 7" /></svg>
+                <div className="flex flex-col justify-center rounded-xl bg-coffee p-6 text-white lg:p-8">
+                  <p className="text-lg leading-[28px]">{l.product}</p>
+                  <p className="mt-2 text-sm font-semibold text-[#F2B98C]">{l.where}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Insight 1: Trust */}
-          <div className="bg-white rounded-2xl border border-beige-300 p-8">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-dusty-orange/10 flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-dusty-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="font-serif text-xl text-coffee">Trust is Infrastructure</h3>
-              </div>
-            </div>
-            <p className="text-coffee-light/90 leading-relaxed">
-              In humanitarian response, we built verification systems, community feedback loops, and accountability mechanisms, not because we wanted to, but because trust was what determined whether beneficiaries would engage. In African commerce, trust IS the product. MAKKET's seller verification and Vendoh's escrow system come directly from that humanitarian foundation. When markets work, it's because traders trust the system and other traders. We're building that trust infrastructure from day one.
-            </p>
+      <section id="vendoh" className="scroll-mt-16 overflow-hidden bg-[#EFEAF8]">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-14 lg:grid-cols-2 lg:gap-14 lg:py-20">
+          <div>
+            <Image src="/logos/vendoh-logo.png" alt="Vendoh" width={808} height={266} className="h-auto w-44 lg:w-56" />
+            <h2 className="mt-6 font-serif text-[34px] leading-[39px] !text-[#2A1F5C] lg:text-[48px] lg:leading-[53px]">Say what you need. Find someone nearby.</h2>
+            <p className="mt-5 max-w-lg text-lg leading-[30px] text-[#3B3357]">A voice-first marketplace for everyday services in Nigeria, from plumbing to party catering. Anyone can be a client, a vendor, or both.</p>
+            <dl className="mt-7 grid max-w-lg grid-cols-3 gap-4 text-[#2A1F5C]">
+              {[['321+', 'services listed'], ['13', 'categories'], ['2', 'voice languages']].map(([n, t]) => <div key={t} className="flex flex-col-reverse justify-end"><dt className="text-sm leading-5">{t}</dt><dd className="font-serif text-3xl lg:text-4xl">{n}</dd></div>)}
+            </dl>
+            <p className="mt-7 font-semibold text-[#2A1F5C]">In development. The waitlist is open.</p>
+            <a href="https://www.vendoh.io/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-12 items-center rounded-lg bg-[#2A1F5C] px-7 font-semibold text-white">Visit Vendoh</a>
           </div>
+          <figure><Image src="/ventures/vendoh-app.jpg" alt="Two Vendoh app screens: a list of nearby vendors, and a vendor dashboard" width={1200} height={1220} sizes="(max-width: 1024px) 100vw, 540px" className="mx-auto h-auto w-full max-w-[540px]" /><figcaption className="mt-2 text-center text-sm text-[#3B3357]">App design preview with sample data</figcaption></figure>
+        </div>
+      </section>
 
-          {/* Insight 2: Voice */}
-          <div className="bg-white rounded-2xl border border-beige-300 p-8">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#7B4B94]/10 flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-[#7B4B94]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="font-serif text-xl text-coffee">Voice Before Text</h3>
-              </div>
-            </div>
-            <p className="text-coffee-light/90 leading-relaxed">
-              Humanitarian operations in Nigeria taught me that voice is the dominant communication mode. 78% of Nigerians send voice messages daily. Literacy rates don't reflect actual platform adoption, voice does. Vendoh's voice-first interface isn't a feature we added for accessibility. It's the primary input method because that's how people actually communicate. Every interface decision flows from that reality.
-            </p>
-          </div>
-
-          {/* Insight 3: Density */}
-          <div className="bg-white rounded-2xl border border-beige-300 p-8">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#009EDB]/10 flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-[#009EDB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="font-serif text-xl text-coffee">Density Before Breadth</h3>
-              </div>
-            </div>
-            <p className="text-coffee-light/90 leading-relaxed">
-              In crisis response, you don't try to cover an entire country on day one. You prove your model in one operational area, measure the impact, then scale. Both Vendoh and MAKKET follow this principle, starting with Lagos, proving unit economics and product-market fit, then expanding to Abuja and Port Harcourt. Deep market knowledge in one location beats shallow presence everywhere.
-            </p>
-          </div>
-
-          {/* Insight 4: Constraints */}
-          <div className="bg-white rounded-2xl border border-beige-300 p-8">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-[#8B3A2F]/10 flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-[#8B3A2F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="font-serif text-xl text-coffee">Design for the Constraint</h3>
-              </div>
-            </div>
-            <p className="text-coffee-light/90 leading-relaxed">
-              Humanitarian systems must work on 2G networks, basic phones, and unreliable power. African marketplace platforms face identical constraints. Every UX decision, offline-first architecture, minimal data usage, low-dependency interfaces, is shaped by these realities. When you design for constraint, you design for resilience.
-            </p>
+      <section id="makket" className="scroll-mt-16 overflow-hidden bg-[#1B4D22] text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 lg:grid-cols-2 lg:gap-14 lg:py-20">
+          <figure className="order-2 lg:order-1"><Image src="/ventures/makket-app.png" alt="Makket app screen listing nearby market sellers, their market and distance" width={558} height={1164} sizes="300px" className="mx-auto h-auto w-[250px] rounded-[38px] lg:w-[300px]" /><figcaption className="mt-4 text-center text-sm text-white/80">App design preview with sample data</figcaption></figure>
+          <div className="order-1 lg:order-2">
+            <p className="inline-block rounded-lg bg-white px-4 py-3"><Image src="/logos/makket-logo.png" alt="Makket" width={1200} height={205} className="h-auto w-44 lg:w-52" /></p>
+            <h2 className="mt-6 font-serif text-[34px] leading-[39px] !text-white lg:text-[48px] lg:leading-[53px]">Nigeria&rsquo;s physical markets, searchable from a phone</h2>
+            <p className="mt-5 max-w-lg text-lg leading-[30px] text-white/90">Most online shops try to replace the market. Makket helps the traders who are already there to be found, trusted and paid.</p>
+            <dl className="mt-7 grid max-w-lg grid-cols-3 gap-4">
+              {[['300+', 'markets mapped'], ['13', 'product categories'], ['3', 'launch cities']].map(([n, t]) => <div key={t} className="flex flex-col-reverse justify-end"><dt className="text-sm leading-5">{t}</dt><dd className="font-serif text-3xl lg:text-4xl">{n}</dd></div>)}
+            </dl>
+            <p className="mt-7 font-semibold">In development. The waitlist is open.</p>
+            <a href="https://www.makket.io/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex h-12 items-center rounded-lg bg-white px-7 font-semibold text-[#1B4D22]">Visit Makket</a>
           </div>
         </div>
       </section>
 
-      {/* ═══ VISION, Dark Section ═══ */}
-      <section className="bg-coffee text-white py-20 mb-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.3em] text-dusty-orange-dark font-semibold mb-3">The Vision</p>
-          <h2 className="font-serif text-3xl md:text-4xl text-white mb-8">Building the Infrastructure Layer for African Commerce</h2>
-
-          <div className="prose prose-lg max-w-3xl text-beige-400 leading-relaxed space-y-6">
-            <p>
-              MAKKET and Vendoh are not just startups. They represent a thesis: Africa's informal economies can be digitized by founders who understand the operational terrain. The analytical frameworks that predict humanitarian crises can model market dynamics. The geospatial tools that map disaster risk can map commercial opportunity. The voice interfaces that serve crisis-affected populations can serve market traders. The trust infrastructure built for cash transfers can secure payment flows between strangers in markets.
-            </p>
-            <p>
-              My goal is to build the infrastructure layer that makes African commerce visible, trustworthy, and efficient, starting with Nigeria, expanding across the continent. Not by replacing informal systems, but by digitizing them in ways that respect how people actually operate. Because the traders on Lagos' streets and the market sellers across Nigeria aren't waiting for disruption. They're ready to grow, once the right tools exist.
-            </p>
-            <p>
-              That's what I'm building.
-            </p>
+      <section className="bg-beige-200 py-16 lg:py-24">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-12 lg:gap-14">
+          <h2 className="font-serif text-[34px] leading-[39px] text-coffee lg:col-span-6 lg:text-[48px] lg:leading-[53px]">Built for the world as it is, not as we wish it were</h2>
+          <div className="space-y-5 text-lg leading-[30px] text-coffee-light lg:col-span-6">
+            <p>Most tech products for African markets copy Western ones. They assume formal addresses, stable internet, digital payment accounts and fixed prices. When they fail, it is not because traders do not want to go digital. The product was built for different conditions.</p>
+            <p>I built systems where power and networks were unreliable, and where trust had to be earned. The mapping tools that show disaster risk can also show where trade happens. The controls that protect cash transfers can protect a payment between two strangers.</p>
+            <p>I want African commerce to be visible, trusted and efficient, starting with Nigeria.</p>
+            <p className="flex flex-col gap-3 pt-3 sm:flex-row"><Link href="/contact" className="inline-flex h-12 items-center justify-center rounded-lg bg-gradient-to-r from-dusty-orange-dark to-darkred px-7 text-base font-semibold text-white">Contact me</Link><Link href="/blog/from-humanitarian-data-to-digitising-africas-markets" className="inline-flex h-12 items-center justify-center rounded-lg border-2 border-coffee/30 px-7 text-base font-semibold text-coffee">Read the longer story</Link></p>
           </div>
-        </div>
-      </section>
-
-      {/* ═══ CTA ═══ */}
-      <section className="max-w-6xl mx-auto px-6 text-center">
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            href="/blog"
-            className="px-8 py-3.5 bg-white text-coffee rounded-lg font-medium text-sm hover:bg-beige-100 hover:-translate-y-0.5 transition-all border border-beige-300"
-          >
-            Read My Blog
-          </Link>
-          <Link
-            href="/contact"
-            className="px-8 py-3.5 bg-gradient-to-r from-dusty-orange to-darkred text-white rounded-lg font-medium text-sm hover:-translate-y-0.5 hover:shadow-lg transition-all"
-          >
-            Get in Touch
-          </Link>
         </div>
       </section>
     </div>

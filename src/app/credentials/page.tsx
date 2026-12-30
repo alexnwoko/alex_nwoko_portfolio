@@ -133,6 +133,26 @@ type Feature = {
 const featuredIn: Feature[] = [
   {
     publisher: 'Durham University Geography Department',
+    descriptor: 'Invited alumni speaker, evening career talks for geography students',
+    date: 'November 2026',
+    dateIso: '2026-12-01',
+    href: 'https://www.linkedin.com/posts/durham-geography_last-week-we-welcomed-four-alumni-back-to-activity-7533572156686008322-_Tq7',
+    image: '/featured-in/durham-geography-talks-nov-2026.jpg',
+    alt: 'Four alumni speakers, with Alex Nwoko on the left, in a Durham University lecture room, November 2026.',
+    color: '#7B4B94',
+  },
+  {
+    publisher: 'Durham University · IHRR',
+    descriptor: 'Invited speaker, Risk Masters programme: how disaster data shapes early warning, anticipatory action and climate risk reduction',
+    date: 'November 2026',
+    dateIso: '2026-11-27',
+    href: 'https://www.linkedin.com/posts/institute-of-hazard-risk-and-resilience-16084213b_activity-7532001279490068480-di2D',
+    image: '/featured-in/durham-ihrr-visit-nov-2026.jpg',
+    alt: 'Alex Nwoko outside the Institute of Hazard, Risk and Resilience at Durham University, November 2026.',
+    color: '#C4703F',
+  },
+  {
+    publisher: 'Durham University Geography Department',
     descriptor: 'Alumni interview, Summer 2026 newsletter',
     date: 'Summer 2026',
     dateIso: '2026-06-01',
@@ -178,7 +198,7 @@ const credentialsFaqs = [
   {
     question: 'Where has Alex Nwoko been featured?',
     answer:
-      'Alex Nwoko has been featured in the Durham University Geography Department Alumni Newsletter (Summer 2026, page 9), on the Durham University Institute of Hazard, Risk and Resilience careers page as a featured alumnus, and in the Institute\'s coverage of the November 2023 PGT Careers Event. His work with iMMAP also appears in the iMMAP Afghanistan country programme materials and the HSDC platform launch coverage.',
+      'Alex Nwoko has been featured in the Durham University Geography Department Alumni Newsletter (Summer 2026, page 9), on the Durham University Institute of Hazard, Risk and Resilience careers page as a featured alumnus, and in the Institute\'s coverage of the November 2023 PGT Careers Event. In November 2026 Alex returned to Durham as an invited speaker for the Geography Department and the Risk Masters programme. His work with iMMAP also appears in the iMMAP Afghanistan country programme materials and the HSDC platform launch coverage.',
   },
   {
     question: 'Is Alex Nwoko a Durham University alumnus?',

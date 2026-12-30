@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -14,7 +15,11 @@ const navLinks = [
   { href: '/credentials', label: 'Credentials' },
 ]
 
+/* Pages that open with a dark panel behind the menu */
+const DARK_TOP = ['/innovations', '/founder-journey']
+
 export default function Navigation() {
+  const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -24,10 +29,14 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const solid = scrolled || mobileOpen
+  const light = !solid && DARK_TOP.includes(pathname)
+  const bar = `block w-6 h-0.5 transition-all ${light ? 'bg-white' : 'bg-coffee'}`
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        solid
           ? 'bg-beige-100/95 backdrop-blur-md shadow-sm border-b border-beige-300'
           : 'bg-transparent'
       }`}
@@ -35,7 +44,7 @@ export default function Navigation() {
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <span className="font-serif text-xl md:text-2xl text-coffee tracking-tight group-hover:text-dusty-orange transition-colors">
+          <span className={`font-serif text-xl md:text-2xl tracking-tight group-hover:text-dusty-orange transition-colors ${light ? 'text-white' : 'text-coffee'}`}>
             Alex Nwoko
           </span>
         </Link>
@@ -46,7 +55,7 @@ export default function Navigation() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-coffee-light hover:text-dusty-orange transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-dusty-orange after:transition-all hover:after:w-full"
+              className={`text-sm font-medium transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-dusty-orange after:transition-all hover:after:w-full ${light ? 'text-white/90 hover:text-white' : 'text-coffee-light hover:text-dusty-orange'}`}
             >
               {link.label}
             </Link>
@@ -64,10 +73,11 @@ export default function Navigation() {
           onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden flex flex-col gap-1.5 p-2"
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
-          <span className={`block w-6 h-0.5 bg-coffee transition-all ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <span className={`block w-6 h-0.5 bg-coffee transition-all ${mobileOpen ? 'opacity-0' : ''}`} />
-          <span className={`block w-6 h-0.5 bg-coffee transition-all ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+          <span className={`${bar} ${mobileOpen ? 'rotate-45 translate-y-2' : ''}`} />
+          <span className={`${bar} ${mobileOpen ? 'opacity-0' : ''}`} />
+          <span className={`${bar} ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`} />
         </button>
       </div>
 

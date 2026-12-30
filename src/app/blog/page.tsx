@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import BlogBrowser, { type Card, type Topic } from './BlogBrowser'
 import { POSTS_META } from '@/lib/blog-posts-meta'
 
 export const metadata: Metadata = {
@@ -42,90 +42,36 @@ export const metadata: Metadata = {
 // flag, no content needs to be rewritten.
 const posts = POSTS_META.filter((p) => p.published !== false)
 
+function topicOf(p: (typeof posts)[number]): Topic {
+  if (/voice|form-is-already|agentic|geoai/.test(p.slug)) return 'AI, voice and GIS'
+  if (/^Climate Analytics/.test(p.pillar)) return 'Climate and disaster risk'
+  if (/Cash/.test(p.pillar)) return 'Cash and early action'
+  if (/^Data/.test(p.pillar)) return 'Data systems'
+  return 'Field and founder notes'
+}
+
+const ordered: Card[] = [...posts.filter((p) => p.featured), ...posts.filter((p) => !p.featured)].map((p) => ({
+  slug: p.slug, title: p.title, excerpt: p.excerpt, readTime: p.readTime, category: p.category, topic: topicOf(p),
+}))
+
+/* Mix topics near the top so the first screen shows the full range */
+const cards: Card[] = []
+const rest = [...ordered]
+while (cards.length < 10 && rest.length) {
+  const recent = cards.slice(-3).map((c) => c.topic)
+  const i = Math.max(0, rest.findIndex((c) => !recent.includes(c.topic)))
+  cards.push(...rest.splice(i, 1))
+}
+cards.push(...rest)
+
 export default function BlogPage() {
-  const featuredPosts = posts.filter((p) => p.featured)
-  const rest = posts.filter((p) => !p.featured)
-
   return (
-    <div className="pt-24 pb-16">
-      {/* Header */}
-      <section className="max-w-6xl mx-auto px-6 mb-16">
-        <p className="text-xs uppercase tracking-[0.2em] text-dusty-orange-dark font-semibold mb-3">My Blog</p>
-        <h1 className="font-serif text-[34px] leading-10 text-coffee mb-6 lg:text-5xl lg:leading-[54px]">
-          Reflections from My Journey
-        </h1>
-        <p className="text-lg text-coffee-light max-w-3xl leading-[30px]">
-          Reflections, technical deep dives, and opinions from a decade working at the intersection of disaster risk reduction, development programmes, humanitarian action, climate risk monitoring, data systems, geospatial information management, and cash transfer programming.
-        </p>
-      </section>
-
-      {/* Featured Posts */}
-      {featuredPosts.length > 0 && (
-        <section className="max-w-6xl mx-auto px-6 mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {featuredPosts.map((featured) => (
-              <div
-                key={featured.slug}
-                className="bg-white rounded-2xl border border-beige-300 p-8 md:p-10 card-hover relative overflow-hidden flex flex-col"
-              >
-                <div className="absolute top-0 left-0 right-0 h-1" style={{ backgroundColor: featured.pillarColor }} />
-                <span className="text-xs uppercase tracking-widest text-dusty-orange font-semibold">Featured</span>
-                <h2 className="font-serif text-2xl md:text-3xl text-coffee mt-3 mb-4 leading-tight">{featured.title}</h2>
-                <div className="flex flex-wrap items-center gap-3 mb-6 text-sm text-coffee-muted">
-                  <span
-                    className="text-[10px] uppercase tracking-widest font-semibold px-2 py-0.5 rounded"
-                    style={{ color: featured.pillarColor, backgroundColor: featured.pillarColor + '10' }}
-                  >
-                    {featured.pillar}
-                  </span>
-                  <span>{featured.category}</span>
-                  <span>&middot;</span>
-                  <span>{featured.readTime} read</span>
-                </div>
-                <p className="text-coffee-light/80 leading-relaxed mb-8 font-reading text-base flex-1">
-                  {featured.excerpt}
-                </p>
-                <Link
-                  href={`/blog/${featured.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-dusty-orange to-darkred text-white rounded-lg font-medium text-sm hover:-translate-y-0.5 hover:shadow-lg transition-all self-start"
-                >
-                  Read Article &rarr;
-                </Link>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* All Posts */}
-      <section className="max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {rest.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="bg-white rounded-2xl border border-beige-300 p-8 card-hover group block"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <span
-                  className="text-[10px] uppercase tracking-widest font-semibold px-2 py-0.5 rounded"
-                  style={{ color: post.pillarColor, backgroundColor: post.pillarColor + '10' }}
-                >
-                  {post.pillar}
-                </span>
-                <span className="text-xs text-coffee-muted">{post.readTime} read</span>
-              </div>
-              <h3 className="font-serif text-xl text-coffee mb-3 group-hover:text-dusty-orange transition-colors">
-                {post.title}
-              </h3>
-              <p className="text-sm text-coffee-muted leading-relaxed mb-4">{post.excerpt}</p>
-              <span className="text-sm text-dusty-orange font-medium">
-                Read more &rarr;
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+    <div className="pb-20 pt-28 lg:pt-36">
+      <header className="mx-auto mb-9 grid max-w-6xl gap-5 px-6 lg:grid-cols-12 lg:items-end">
+        <h1 className="font-serif text-[40px] leading-[44px] text-coffee lg:col-span-7 lg:text-[64px] lg:leading-[66px]">Reflections from my journey</h1>
+        <p className="text-lg leading-[28px] text-coffee-light lg:col-span-5">Field notes, technical guides and opinions on disaster risk, humanitarian data, cash transfers and AI.</p>
+      </header>
+      <BlogBrowser posts={cards} />
     </div>
   )
 }

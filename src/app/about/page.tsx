@@ -218,6 +218,21 @@ export default function AboutPage() {
 
       {/* DELTA Resilience at UNDRR, current-role panel */}
       <DeltaAtUNDRR />
+      <section id="undrr-team" className="mx-auto mb-20 max-w-6xl scroll-mt-24 px-6">
+        <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_18px_40px_-24px_rgba(61,43,31,0.45)] lg:grid-cols-12">
+          <Image src="/featured-in/undrr-bonn-team-dec-2026.jpg" alt="Alex Nwoko, front left, with colleagues on stage at UN Campus Bonn, 10 December 2026" width={1280} height={853} sizes="(max-width: 1024px) 100vw, 640px" className="h-auto w-full lg:col-span-7 lg:h-full lg:object-cover" />
+          <div className="flex flex-col justify-center p-6 lg:col-span-5 lg:p-10">
+            <h2 className="font-serif text-[28px] leading-[34px] text-coffee lg:text-[34px] lg:leading-[40px]">A year with the UNDRR Bonn team</h2>
+            <p className="mt-4 leading-[26px] text-coffee-light">I am one of a small team in Bonn. This is some of what the team achieved together on disaster data in 2026.</p>
+            <ul className="mt-4 space-y-2 leading-[26px] text-coffee-light">
+              <li className="border-l-2 border-dusty-orange pl-4">DELTA Resilience rolled out to 35 countries</li>
+              <li className="border-l-2 border-dusty-orange pl-4">178 countries reporting through the Sendai Framework Monitor</li>
+              <li className="border-l-2 border-dusty-orange pl-4">A new UNDRR and UNITAR e-learning course on DELTA</li>
+            </ul>
+            <a href="https://www.linkedin.com/posts/animesh00_bonnteamrocks-activity-7543599727620263936-XiVv" target="_blank" rel="noopener noreferrer" className="mt-5 inline-block font-semibold text-dusty-orange-dark underline underline-offset-4">Read Animesh Kumar&rsquo;s post about the team</a>
+          </div>
+        </div>
+      </section>
 
       {/* Testimonial, iMMAP HQ */}
       <Testimonial
@@ -402,7 +417,7 @@ export default function AboutPage() {
               { value: '7+', label: 'Published Reports on ReliefWeb' },
               { value: '200+', label: 'Organizations Using My Systems' },
               { value: '3', label: 'Live Platforms Operational' },
-              { value: '2', label: 'University Speaking Engagements' },
+              { value: '4', label: 'University Speaking Engagements' },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="font-serif text-3xl md:text-4xl text-dusty-orange mb-1">{stat.value}</div>
@@ -432,6 +447,29 @@ export default function AboutPage() {
           </div>
 
           {/* Speaking Engagements & Features */}
+          <article id="durham-2026" className="mb-10 scroll-mt-24">
+            <p className="text-sm font-semibold text-[#F2B98C]">November 2026</p>
+            <h3 className="mt-2 font-serif text-3xl leading-9 !text-white lg:text-[42px] lg:leading-[48px]">Back at Durham, ten years after my MSc</h3>
+            <p className="mt-4 max-w-2xl text-lg leading-[28px] text-white/85">Durham University invited me back to give two talks. Meeting the professors who shaped my thinking, and speaking with students starting out, made it a special visit.</p>
+            <ul className="mt-7 grid gap-6 md:grid-cols-2">
+              <li className="overflow-hidden rounded-2xl bg-white/10">
+                <Image src="/featured-in/durham-ihrr-visit-nov-2026.jpg" alt="Alex Nwoko outside the Institute of Hazard, Risk and Resilience at Durham University" width={1280} height={1280} sizes="(max-width: 768px) 100vw, 540px" className="aspect-[4/3] w-full object-cover object-[50%_62%]" />
+                <div className="p-6 lg:p-8">
+                  <h4 className="font-serif text-2xl leading-[30px] text-white">Risk Masters programme</h4>
+                  <p className="mt-2 leading-[26px] text-white/85">At the Institute of Hazard, Risk and Resilience, I gave a practitioner&rsquo;s view of how disaster data shapes early warning, anticipatory action and climate risk reduction.</p>
+                  <a href="https://www.linkedin.com/posts/institute-of-hazard-risk-and-resilience-16084213b_activity-7532001279490068480-di2D" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-[#F2B98C] underline underline-offset-4">See the IHRR post</a>
+                </div>
+              </li>
+              <li className="overflow-hidden rounded-2xl bg-white/10">
+                <Image src="/featured-in/durham-geography-talks-nov-2026.jpg" alt="Alex Nwoko, on the left, with three other alumni speakers in a Durham University lecture room" width={1280} height={885} sizes="(max-width: 768px) 100vw, 540px" className="aspect-[4/3] w-full object-cover object-left" />
+                <div className="p-6 lg:p-8">
+                  <h4 className="font-serif text-2xl leading-[30px] text-white">Geography Department career talks</h4>
+                  <p className="mt-2 leading-[26px] text-white/85">I was one of four alumni invited to talk to geography students about our careers since graduating. Photo: Durham Geography.</p>
+                  <a href="https://www.linkedin.com/posts/durham-geography_last-week-we-welcomed-four-alumni-back-to-activity-7533572156686008322-_Tq7" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-[#F2B98C] underline underline-offset-4">See the department&rsquo;s post</a>
+                </div>
+              </li>
+            </ul>
+          </article>
           {/* Newest feature — full-width prominent card with image */}
           <a
             href="https://www.durham.ac.uk/media/durham-university/departments-/geography/alumni/newsletter/Alumni-newsletter-Summer-2026-new.pdf#page=9"
