@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
+import { blogImage } from '@/lib/blog-images'
 
 export type Card = { slug: string; title: string; excerpt: string; readTime: string; category: string; topic: Topic }
 export type Topic = 'Climate and disaster risk' | 'Data systems' | 'Cash and early action' | 'AI, voice and GIS' | 'Field and founder notes'
@@ -15,7 +17,9 @@ const TOPICS: Record<Topic, { bg: string; ink: string }> = {
 }
 
 /** Each topic has its own cover drawing. The seed shifts it so covers differ. */
-function Cover({ topic, seed, className = '' }: { topic: Topic; seed: number; className?: string }) {
+function Cover({ slug, topic, seed, className = '', sizes = '360px' }: { slug: string; topic: Topic; seed: number; className?: string; sizes?: string }) {
+  const picture = blogImage(slug)
+  if (picture) return <span className={`relative block overflow-hidden ${className}`}><Image src={picture.src} alt="" fill sizes={sizes} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" /></span>
   const { bg, ink } = TOPICS[topic]
   const n = (i: number, m: number) => ((seed + 3) * (i + 5) * 37) % m
   let art
@@ -68,7 +72,7 @@ export default function BlogBrowser({ posts }: { posts: Card[] }) {
       {!filtering && lead && (
         <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-10">
           <Link href={`/blog/${lead.slug}`} className="group flex flex-col overflow-hidden rounded-2xl text-white lg:col-span-7" style={{ background: TOPICS[lead.topic].bg }}>
-            <Cover topic={lead.topic} seed={seed(lead)} className="h-[180px] w-full lg:h-auto lg:min-h-[230px] lg:flex-1 lg:basis-0" />
+            <Cover slug={lead.slug} sizes="(max-width: 1024px) 100vw, 640px" topic={lead.topic} seed={seed(lead)} className="aspect-[16/9] w-full lg:aspect-auto lg:min-h-[340px] lg:flex-1 lg:basis-0" />
             <span className="block p-6 lg:p-9">
               <Meta p={lead} light />
               <h2 className="mt-2 font-serif text-[30px] leading-[35px] !text-white group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 lg:text-[42px] lg:leading-[47px]">{lead.title}</h2>
@@ -79,7 +83,7 @@ export default function BlogBrowser({ posts }: { posts: Card[] }) {
             {side.map((p) => (
               <li key={p.slug} className="flex flex-1 border-b border-beige-400 py-5 first:pt-0 last:border-0 last:pb-0">
                 <Link href={`/blog/${p.slug}`} className="group flex w-full items-center gap-5">
-                  <Cover topic={p.topic} seed={seed(p)} className="h-24 w-24 shrink-0 rounded-lg lg:h-36 lg:w-32" />
+                  <Cover slug={p.slug} topic={p.topic} seed={seed(p)} className="h-24 w-24 shrink-0 rounded-lg lg:h-36 lg:w-32" />
                   <span><Meta p={p} /><h3 className="mt-1 font-serif text-xl leading-[26px] text-coffee group-hover:underline group-hover:underline-offset-4 lg:text-2xl lg:leading-[30px]">{p.title}</h3></span>
                 </Link>
               </li>
@@ -94,7 +98,7 @@ export default function BlogBrowser({ posts }: { posts: Card[] }) {
         {cards.map((p) => (
           <li key={p.slug}>
             <Link href={`/blog/${p.slug}`} className="group block">
-              <Cover topic={p.topic} seed={seed(p)} className="h-40 w-full rounded-xl" />
+              <Cover slug={p.slug} topic={p.topic} seed={seed(p)} className="aspect-[3/2] w-full rounded-xl" />
               <div className="mt-4"><Meta p={p} /></div>
               <h3 className="mt-1 font-serif text-[22px] leading-7 text-coffee group-hover:underline group-hover:underline-offset-4">{p.title}</h3>
               <p className="mt-2 line-clamp-3 text-[15px] leading-6 text-coffee-light">{p.excerpt}</p>
@@ -110,7 +114,7 @@ export default function BlogBrowser({ posts }: { posts: Card[] }) {
             {rows.map((p) => (
               <li key={p.slug} className="border-t border-beige-400">
                 <Link href={`/blog/${p.slug}`} className="group flex items-start gap-4 py-5">
-                  <span className="mt-1.5 h-4 w-4 shrink-0 rounded" style={{ background: TOPICS[p.topic].bg }} aria-hidden="true" />
+                  <Cover slug={p.slug} sizes="144px" topic={p.topic} seed={seed(p)} className="aspect-[3/2] w-28 shrink-0 rounded-lg sm:w-36" />
                   <span><h3 className="font-serif text-xl leading-[26px] text-coffee group-hover:underline group-hover:underline-offset-4">{p.title}</h3><span className="mt-1 block"><Meta p={p} /></span></span>
                 </Link>
               </li>

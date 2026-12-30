@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
+import { blogImage } from '@/lib/blog-images'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
@@ -3938,10 +3940,9 @@ export async function generateMetadata({
   const url = `https://alexnwoko.com/blog/${post.slug}`
   const keywords = getPostKeywords(post)
   const isoDate = toIsoDate(post.date)
-  // Auto-generated OG image (see opengraph-image.tsx in this folder).
-  // Next.js automatically routes this URL to our edge function so each post
-  // gets its own social-share card AND a structured-data image.
-  const ogImageUrl = `${url}/opengraph-image`
+  // Share picture: the article's own header picture, cropped to 1200x630.
+  const picture = blogImage(post.slug)
+  const ogImageUrl = `https://alexnwoko.com${picture ? picture.og : '/blog/opengraph-image'}`
 
   return {
     title: post.title,
@@ -3969,7 +3970,7 @@ export async function generateMetadata({
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: post.title,
+          alt: picture?.alt ?? post.title,
         },
       ],
     },
@@ -4022,9 +4023,9 @@ export default async function BlogPostPage({
   const url = `https://alexnwoko.com/blog/${post.slug}`
   const isoDate = toIsoDate(post.date)
   const keywords = getPostKeywords(post)
-  // Auto-generated OG image — also used as the article image for rich results.
-  // This resolves the "Missing field image" warning in Google's Rich Results Test.
-  const ogImageUrl = `${url}/opengraph-image`
+  // The same picture is used as the article image for rich results.
+  const picture = blogImage(post.slug)
+  const ogImageUrl = `https://alexnwoko.com${picture ? picture.og : '/blog/opengraph-image'}`
   const articleBody = post.sections
     .map((s) => `${s.heading ? s.heading + '. ' : ''}${s.content}`)
     .join('\n\n')
@@ -4190,6 +4191,13 @@ export default async function BlogPostPage({
           </p>
         </div>
       </header>
+
+      {picture && (
+        <figure className="mx-auto mb-12 max-w-5xl px-6">
+          <Image src={picture.src} alt={picture.alt} width={1536} height={1024} priority sizes="(max-width: 1024px) 100vw, 976px" className="aspect-[3/2] w-full rounded-2xl object-cover sm:aspect-[16/9]" />
+          <figcaption className="mt-3 text-sm leading-5 text-coffee-light">AI-generated illustration</figcaption>
+        </figure>
+      )}
 
       {/* Deck (standfirst / lede). Rendered above the body as a distinct
           typographic element — larger, muted-coffee, bottom border — so

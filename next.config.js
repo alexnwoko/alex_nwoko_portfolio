@@ -10,6 +10,12 @@ const nextConfig = {
         destination: '/blog/from-trigger-to-coordinated-early-action',
         permanent: true,
       },
+      /* Share pictures moved; keep previously shared links working */
+      {
+        source: '/blog/:slug/opengraph-image',
+        destination: '/blog-images/og/:slug.jpg',
+        permanent: false,
+      },
     ]
   },
 }
